@@ -6,23 +6,49 @@ kind: windows
 summary: "The limits of common Windows artefacts, and the sentences they can't support."
 ---
 
-Most artefact cheat sheets tell you what each artefact shows: Prefetch shows execution, ShimCache shows presence, 4624 shows a logon. That's useful when you're learning. It gets dangerous when you're writing a report, because the sentence that gets you into trouble is usually the one where you've quietly assumed X means Y.
+Most artefact cheat sheets list what each artefact shows. That's useful while you're learning. In a report, the risky sentence is the one where you've assumed more than the artefact shows.
 
-So I started keeping the opposite list: for each artefact, what it doesn't prove, which default hides it and what rolls it over. I read the relevant row before I write a conclusion that leans on that artefact.
+So I keep the opposite list: what each artefact doesn't prove, which default setting hides it, and when it gets overwritten. I check it before I write a finding that depends on one artefact. These are the entries I use most.
 
-Execution is where most of the overreach happens. Prefetch shows what ran but never who ran it, and a `.pf` file proves a launch attempt rather than a completed run. It keeps up to 8 run times on Windows 8 and later, and it's often disabled on servers, so no Prefetch on a server tells you very little. ShimCache doesn't prove execution at all. Files can enter it before they run, its timestamp is the file's last-modified time rather than a run time, and it's written at shutdown, so a host that hasn't rebooted since the intrusion may have nothing useful on disk (pull it from memory instead). Amcache tracks programs that ran or were just present, and its `LinkDate` is the PE compile time, which the attacker controls.
+## Execution
 
-No single artefact proves execution on its own, so stack them: ShimCache order, Amcache hash and path, Prefetch run times, a 4688 command line. When several agree you can say it ran, and when. If all you have is a presence artefact like ShimCache or Amcache, you can say it was there and nothing more.
+A Prefetch `.pf` file shows that something tried to run a program. It doesn't show who ran it, or that the run finished. It keeps up to 8 run times on Windows 8 and later. It's often turned off on servers, so a server with no Prefetch tells you very little.
 
-Logons have a similar trap. A 4624 is written on the destination host and tells you a logon happened there, but not reliably where it came from. The workstation name is supplied by the client, the source IP is often blank, `-` or `127.0.0.1` for local logons, and Kerberos logons often have no workstation name at all. Proving the source needs evidence from the source host itself: a 4648 if explicit credentials were used, plus its own process and network artefacts. Entra ID sign-ins also leave no 4624 on a domain controller. An Entra-joined laptop logs its own local logon, but if the attacker came in through the cloud, the DC has nothing to say about it. And process creation auditing (4688) and its command line are two separate policies that are both off by default, so check whether the host was ever going to record what you're looking for before you write "no evidence".
+ShimCache doesn't prove execution. A file can appear in it without running. The timestamp is the file's last-modified time. Windows writes ShimCache to disk at shutdown, so if the host hasn't rebooted since the intrusion, the copy on disk may be useless. Pull it from memory instead.
 
-Cleared logs need the same care. A 1102 tells you someone cleared the Security log, but selective record deletion leaves no 1102 at all. EvtxECmd flags those records as `HiddenRecord`, and gaps in the EventRecordID sequence give it away, so "no 1102" doesn't mean "no tampering". PowerShell script block logging (4104) is great when it's there, but a version 2 engine sidesteps it, so check `EngineVersion` in events 400 and 403. PSReadLine history survives log clearing, but it only covers the interactive console, and PSReadLine 2.2 and later skip lines containing words like `password` and `token` while the version that ships with Windows PowerShell 5.1 doesn't. So I wouldn't read much into an empty history file.
+Amcache records programs that ran and programs that were only present. Its `LinkDate` field is the compile time from the PE header, and the attacker controls that.
 
-On NTFS, $SI earlier than $FN suggests timestomping because the API only changes $SI, but archive tools set past times by design and a timestomp followed by a rename defeats the check, so treat it as a lead. $J is often the only proof a file existed, since it survives deletion and MFT entry reuse, but at around 32 MB by default it rolls quickly. Missing shadow copies are worth noting too. Attackers delete them with `vssadmin delete shadows /all /quiet`, though client Windows machines often have few or none to begin with.
+Each artefact covers part of the picture. Prefetch shows a run was attempted and when, a 4688 shows the command line and the account, Amcache gives a hash and path, and ShimCache only shows the file was there. If several line up, I'll say it ran. If all I have is ShimCache or Amcache, I'll only say the file was present.
 
-Memory plugins have their own blind spots. `pslist` misses unlinked processes, and `psscan` also finds terminated ones, so a psscan-only hit may already be dead. `malfind` misses classic `CreateRemoteThread` plus `LoadLibrary` injection, because the injected DLL is file-backed and looks like any other loaded module, and JIT engines throw false positives. They're still worth running, as long as you know what each one misses.
+## Logons
 
-If a report says "no evidence of X", it should be able to name the default, rollover or version that explains why there might not be any: process auditing was off, the log rolled in six hours, the host was never rebooted so ShimCache was never written. If you can't name a reason, the sentence is claiming more than the evidence supports. Keeping this list has made some of my findings sound less impressive, and they're much easier to stand behind when someone pushes on them. The same thinking applies to [what M365 logs can tell you in a BEC]({{ '/bec-what-the-logs-can-answer' | relative_url }}).
+A 4624 is written on the destination host. It shows a logon happened there. It doesn't reliably show where the logon came from. The client supplies the workstation name, the source IP is often blank, `-` or `127.0.0.1` for local logons, and Kerberos logons often have no workstation name. To prove the source, you need evidence from the source host: a 4648 if explicit credentials were used, plus its process and network artefacts. For Kerberos logons, the 4768 and 4769 events on the domain controller record the client IP, which is often the easiest place to start.
+
+Entra ID sign-ins don't create a 4624 on a domain controller. An Entra-joined laptop logs its own local logon, but a cloud sign-in leaves nothing on the DC.
+
+Process creation auditing (4688) and command-line logging are two separate settings, and both are off by default. Check whether the host could have logged something before you write "no evidence of" it.
+
+## Cleared logs and PowerShell
+
+Event 1102 means someone cleared the Security log (event 104 does the same for the System log and others). Deleting individual records doesn't create a 1102. EvtxECmd flags those records as `HiddenRecord`, and you can also look for gaps in the EventRecordID numbers.
+
+PowerShell script block logging (event 4104) misses anything run through the version 2 engine. Events 400 and 403 show the `EngineVersion`. PSReadLine history survives log clearing, but it only covers the interactive console. PSReadLine 2.2 and later also skip lines containing words like `password` and `token`. The version that ships with Windows PowerShell 5.1 doesn't. Find out which version the host had before reading anything into a missing line.
+
+## NTFS
+
+If the $SI timestamps are earlier than the $FN timestamps, that suggests timestomping, because normal API calls only change $SI. Archive tools also set old timestamps on purpose, and an attacker who timestomps and then renames the file defeats the check. Treat it as a lead.
+
+The $J journal often proves a file existed after the file is gone. It's around 32 MB by default, so it rolls over quickly. Collect it early.
+
+Missing shadow copies are worth a note in the timeline. Attackers delete them with `vssadmin delete shadows /all /quiet`. Many client Windows machines have few or none anyway.
+
+## Memory
+
+`pslist` misses unlinked processes. `psscan` also finds terminated processes, so a process that only shows up in psscan may already be dead. `malfind` misses classic `CreateRemoteThread` plus `LoadLibrary` injection, because the injected DLL is backed by a file on disk and looks like any other module. JIT engines cause false positives in malfind.
+
+## "No evidence of"
+
+When I write "no evidence of X", I try to name the reason there might be no evidence: auditing was off, the log rolled over after six hours, the host never rebooted so ShimCache was never written. If I can't name one, I rewrite the sentence. The same approach works for [M365 logs in a BEC]({{ '/bec-what-the-logs-can-answer' | relative_url }}).
 
 ---
 

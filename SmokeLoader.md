@@ -332,7 +332,7 @@ Shortly after resolving `atexit`, the process terminated with an access violatio
 
 The termination path appeared to follow a normal runtime exit pattern rather than an explicit crash, consistent with guarded early-exit behaviour under debugger conditions.
 
-At this point, further progress would require stabilizing execution by patching indirect calls or bypassing guard logic—steps that fall outside the intended scope of this analysis.
+At this point, further progress would require stabilizing execution by patching indirect calls or bypassing guard logic, steps that fall outside the intended scope of this analysis.
 
 ---
 

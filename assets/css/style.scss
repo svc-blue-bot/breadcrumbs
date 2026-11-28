@@ -117,6 +117,9 @@ main { padding-top: 2.4rem; padding-bottom: 4rem; }
 .kv div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
 .kv dt { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: .2rem; }
 .kv dd { margin: 0; font-family: var(--sans); font-size: .98rem; line-height: 1.55; }
+.certs { list-style: none; margin: 0; padding: 0; }
+.certs li { margin: 0 0 .15rem; padding-left: 1rem; position: relative; }
+.certs li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
 
 /* Timeline */
 .tl-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .7rem; }

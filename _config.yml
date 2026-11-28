@@ -13,6 +13,7 @@ plugins:
   - jekyll-default-layout
 exclude:
   - README.md
+  - DESIGN.md
 defaults:
   - scope:
       path: ""

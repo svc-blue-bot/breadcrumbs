@@ -56,7 +56,28 @@ pre code { background: none; padding: 0; overflow-wrap: normal; }
 table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .92rem; }
 th, td { border-bottom: 1px solid var(--rule); padding: .4rem .6rem; text-align: left; vertical-align: top; }
 
+/* Randomart fingerprint */
+.print { margin: 0 0 1.6rem; }
+.randomart {
+  font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  font-size: .82rem; line-height: 1.2; color: var(--muted);
+  background: none; padding: 0; margin: 0; border-radius: 0; overflow: visible;
+}
+.sha { font-family: Consolas, Menlo, monospace; font-size: .72rem; color: var(--muted); word-break: break-all; margin-top: .3rem; max-width: 19ch; line-height: 1.3; }
+
+/* Links to / linked from */
+.trail { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 1rem; }
+.trail-label { color: var(--muted); font-size: .9rem; margin: 0 0 .2rem; }
+.trail ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+
 /* Home */
+.intro { display: flex; gap: 2rem; align-items: flex-start; }
+.intro .bio { flex: 1; }
+.intro .print { flex: none; margin: .2rem 0 0; }
+.note { color: var(--muted); font-size: .95rem; }
+@media (max-width: 640px) {
+  .intro { flex-direction: column; gap: .5rem; }
+}
 .bio p { margin: 0 0 .6em; }
 .bio .muted { color: var(--muted); font-size: .95rem; }
 .posts { list-style: none; padding: 0; }

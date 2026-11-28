@@ -3,16 +3,24 @@ layout: default
 title: Breadcrumbs
 ---
 
-<section class="bio">
-  <p>I'm Josh Pereira. I work in digital forensics and incident response at NSB Cyber in Perth. This is where I write up labs, investigations and notes on how the work plays out.</p>
-  <p class="muted">GCFA · 13Cubed Investigating Linux Endpoints, Windows Memory and Windows Endpoints · BTL1 · BTL2 · SC-200 · CompTIA CySA+, Security+ and Network+</p>
-  <p class="muted">SANS FOR508 Lethal Forensicator · Super Star (Employee of the Year), Triskele Labs, 2025</p>
-  <p class="muted"><a href="https://www.linkedin.com/in/josh-p-712799294/">LinkedIn</a></p>
-</section>
+<div class="intro">
+  <section class="bio">
+    <p>I'm Josh Pereira. I work in digital forensics and incident response at NSB Cyber in Perth. This is where I write up labs, investigations and notes on how the work plays out.</p>
+    <p class="muted">GCFA · 13Cubed Investigating Linux Endpoints, Windows Memory and Windows Endpoints · BTL1 · BTL2 · SC-200 · CompTIA CySA+, Security+ and Network+</p>
+    <p class="muted">SANS FOR508 Lethal Forensicator · Super Star (Employee of the Year), Triskele Labs, 2025</p>
+    <p class="muted"><a href="https://www.linkedin.com/in/josh-p-712799294/">LinkedIn</a></p>
+  </section>
+  <figure class="print" aria-hidden="true">
+    <pre class="randomart" data-label="breadcrumbs" data-src="post-list"></pre>
+    <figcaption class="sha"></figcaption>
+  </figure>
+</div>
+
+<p class="note">Every post carries a fingerprint like the one above: the SHA-256 of its text, drawn the way <code>ssh-keygen</code> draws a host key. If a post changes, so does its picture. This one is the post list.</p>
 
 <h2>Posts</h2>
 {%- assign records = site.pages | where_exp: "p", "p.source" | sort: "date" | reverse -%}
-<ul class="posts">
+<ul class="posts" id="post-list">
 {%- for r in records %}
   <li><time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: "%-d %b %Y" }}</time><a href="{{ r.url | remove: '.html' | relative_url }}">{{ r.title }}</a></li>
 {%- endfor %}

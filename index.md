@@ -11,6 +11,7 @@ title: Breadcrumbs
 
 <h2 id="writing">Writing</h2>
 <ul class="post-list">
+  <li><time datetime="2026-11-28">28 Nov 2026</time><a href="{{ '/no-favourite-weapon' | relative_url }}">No Favourite Weapon: Staying Adaptable in DFIR</a></li>
   <li><time datetime="2026-10-18">18 Oct 2026</time><a href="{{ '/web-app-compromise-reachable-accessed-taken' | relative_url }}">Web App Compromise: Reachable, Accessed, Taken</a></li>
   <li><time datetime="2026-08-16">16 Aug 2026</time><a href="{{ '/what-your-artefacts-dont-prove' | relative_url }}">What Your Artefacts Don't Prove</a></li>
   <li><time datetime="2026-06-14">14 Jun 2026</time><a href="{{ '/bec-what-the-logs-can-answer' | relative_url }}">BEC: What the Logs Can Actually Answer</a></li>

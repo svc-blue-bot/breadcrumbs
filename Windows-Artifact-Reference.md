@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Windows Artifact Reference
+title: Windows Endpoint Artefact Reference
 ---
 [<Home](https://svc-blue-bot.github.io/breadcrumbs/)
 

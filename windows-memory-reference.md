@@ -1,5 +1,5 @@
 ---
-title: Windows Memory Artifact Reference
+title: Windows Memory Artefact Reference
 layout: default
 ---
 [<Home](https://svc-blue-bot.github.io/breadcrumbs/)

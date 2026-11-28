@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Hunting C2 Activity In Memory
+title: Hunting C2 Activity in Memory
 ---
 [<Home](https://svc-blue-bot.github.io/breadcrumbs/)
 

@@ -1,68 +1,32 @@
-# Web App Compromise: Reachable, Accessed, Taken
+---
+title: "Web App Compromise: Reachable, Accessed, Taken"
+date: 2026-10-18
+source: WRITE
+kind: web
+summary: "Separating data that was reachable, accessed and taken in a web app compromise."
+---
 
-*18 October 2026 · Web · Data access*
+The distinction I most want a web application compromise report to get right is between data that was reachable, data that was accessed and data that was taken. They're three different claims that need different evidence, and the gap between them is usually where the client's notification decision sits. An attacker on the web server hasn't necessarily touched the database, and a query in a log doesn't mean the result left the building. Collapsing it all into "the attacker had access to customer data" is tempting when you've been staring at their webshell for three days, but a lawyer will pull that sentence apart, and fairly so.
 
-If there's one distinction I'd want every web application compromise report to get right, it's this one. Data that was *reachable*, data that was *accessed*, and data that was *taken* are three different claims. They need different evidence, and the gap between them is usually where the client's notification decision lives.
+In Australia it also feeds straight into the Notifiable Data Breaches scheme. Whether unauthorised access or disclosure is likely to result in serious harm is the client's call with their lawyers, and they can only make it well if the report is clear about which of the three you can actually show.
 
-An attacker on the web server hasn't necessarily touched the database, and a query in a log doesn't mean the result left the building. Collapsing all of that into "the attacker had access to customer data" is tempting, especially when you're the one who has been staring at their webshell for three days. But it's a sentence a lawyer will pull apart, and fairly so.
-
-In Australia that distinction also feeds straight into the Notifiable Data Breaches scheme. Whether unauthorised access or disclosure is likely to result in serious harm is the client's call with their lawyers, but they can only make it well if the report is clear about which of the three you can actually show.
-
-## Before any of that: the logs are already rotating
-
-Web jobs have a nasty habit of arriving after the client has "cleaned up". Files deleted, the site restored, a malware scan run, passwords changed. Each of those changed the evidence. So the first job is to copy web, error, application and database logs off the host to read-only media, and to ask the hosting provider in writing to hold the account, backups and logs.
-
-A few things that catch people out on the preserve step:
-
-- **The MySQL general query log is off by default** (including on RDS). If it's off, say so in the report. It's the single most useful source for the "accessed" question, and its absence matters.
-- **On AWS, CloudTrail event history only keeps 90 days of management events.** Data events, like S3 object reads, are off by default. The right phrase is "logging not enabled", never "nothing touched".
-- **Behind a CDN or load balancer, the origin log shows the proxy's address, not the client's.** You need the edge logs too.
+Web jobs also tend to arrive after the client has cleaned up: files deleted, the site restored, a malware scan run, passwords changed, each of which changed the evidence. So the first job is copying web, error, application and database logs off the host to read-only media, and asking the hosting provider in writing to hold the account, backups and logs. Two things catch people out here. The MySQL general query log is off by default (including on RDS), and if it was off the report needs to say so, because it's the most useful source for the "accessed" question. And on AWS, CloudTrail event history keeps only 90 days of management events, with data events like S3 object reads off by default, so the right phrase is "logging not enabled", never "nothing touched". Behind a CDN or load balancer, the origin log shows the proxy's address rather than the client's, so you need the edge logs too.
 
 ## Getting the entry route right
 
-The script the client found and deleted is usually the last stage, not the way in. Search the whole upload tree for others.
+The script the client found and deleted is usually the last stage, not the way in, so search the whole upload tree for others. For the entry itself I want two independent sources to agree, typically an exploit-looking request in the access log and a new file, account or database row created in the same minute. One source on its own is an inference. You also need to show the vulnerable version was present during the window, from package history, changelogs or a backup, because the version installed today proves nothing when patching follows an incident.
 
-For the entry itself, I want two independent sources to agree. Typically that's an exploit-looking request in the access log and a new file, account or database row created in the same minute. One source on its own is an inference.
+Access logs record the request line, status, size, user agent and referer, but not request bodies or most headers. A header-based `eval` shell leaves a perfectly boring `GET` in the access log because the command rides in a header that was never written down, so if the log looks clean, grep the webroot for `eval(`, `base64_decode(` and `$_SERVER['HTTP_` before you believe it. Stacking helps too: web shells are low-frequency and low-client-count, so sorting URIs by hit count ascending brings them to the top, which is the idea behind the NSA's `LogCheck` script. The NSA also calls diffing production against a clean copy of the application the most effective way to find most web shells on disk. In my experience it's also the most boring, which is probably why it gets skipped.
 
-The version question matters more than people think. The version installed today proves nothing, because patching follows an incident. You need to show the vulnerable version was present during the window, from package history, changelogs or a backup.
+## Reachable, accessed, taken
 
-## When the access log lies to you
+Reachable is the floor of the claim. What could the application's database account read, what credentials sat in the config, and what could the host reach on the network? If that's all you can show, the report says "reachable" and explains why it can't go further.
 
-Access logs record the request line, status, size, user agent and referer. They don't record request bodies, and they don't record most headers. That has a real consequence: a header-based `eval` shell leaves a perfectly boring `GET` in the access log, because the command rides in a header the log never wrote down. If the access log looks clean, grep the webroot for `eval(`, `base64_decode(` and `$_SERVER['HTTP_` before you believe it.
+Accessed needs a record of the access itself. If the MySQL general query log was on, a single thread running `SHOW CREATE TABLE` then `SELECT *` across every table after a `Connect` line is what a `mysqldump` looks like, and it gives you a start time. If the entry was credential abuse, the accounts with successful sign-ins in the window are the accessed set.
 
-Stacking helps here. Web shells are low-frequency and low-client-count, so sorting URIs by hit count, ascending, brings them to the top. The NSA's `LogCheck` script works on exactly that idea. And when you're looking for shells on disk, the NSA calls diffing production against a clean copy of the application the most effective way to find most of them. In my experience it's also the most boring, which is probably why it gets skipped.
+Taken is the hardest. An extortion email with sample records can be checked against the system, and real records suggest the data left. Access log bytes per client give an estimate rather than a count. A piped transfer like `mysqldump | curl` leaves no file, and the access time on the `curl` binary moving at the right moment can be a reasonable inference, but check the mount options first: under Linux's default `relatime` the access time only updates if it was older than the modified time or more than 24 hours old, and `noatime` turns it off entirely. Even when it lines up, it's not a transfer record. NetFlow or a bandwidth graph can back up the volume. For "taken" to be a fact I want the query evidence and the transfer evidence together, and without both the report should say which parts are inference.
 
-## Reachable
-
-This is the easy one and it's the floor of the claim. What could the web application's database account read? What credentials sat in the config? What could the host reach on the network? If that's all you can show, the report says "reachable", and it says why you can't go further.
-
-## Accessed
-
-Now you need a record of the access itself.
-
-- **The database general query log**, if it was on. A single thread running `SHOW CREATE TABLE` then `SELECT *` across every table, after a `Connect` line, is what a `mysqldump` looks like. It gives you a start time.
-- **Application sign-in logs**, if the entry was credential abuse. The accounts with successful sign-ins in the window are the accessed set.
-
-## Taken
-
-This is the hardest claim and the one that needs the most care.
-
-- An extortion email with a sample of records can be checked against the system. Real records suggest the data left.
-- Access log bytes per client give you an estimate, not a count.
-- A piped transfer like `mysqldump | curl` leaves no file. The access time on the `curl` binary moving at the right moment can be a reasonable inference, but check the mount options first. Under Linux's default `relatime` the access time only updates if it was older than the modified time or more than 24 hours old, and `noatime` turns it off entirely. Even when it lines up, it's not a transfer record.
-- NetFlow or a bandwidth graph can corroborate the volume.
-
-For "taken" to be a fact, I want the query evidence *and* the transfer evidence. Without both, it's inference, and the report should say which bits are which.
-
-## What I put in the report
-
-- What each log covers and what it can't show, before any "no evidence of X" statement.
-- Reachable, accessed and taken, as separate findings with separate evidence.
-- The exfiltration gap, named. A disk image alone can't timestamp an outbound transfer.
-- No "contained" while another entry path, server or credential is still open.
-- Notification and any attacker contact left to the client and counsel.
-
-It's slower to write it this way. But a lawyer reading "the data was reachable; there is no record it was accessed, because the query log was disabled" knows exactly where they stand. "The attacker had access to the data" leaves them guessing, and guessing is expensive for them.
+In the write-up, that means saying what each log covers before any "no evidence of X" statement (the same habit as [knowing what your artefacts don't prove]({{ '/what-your-artefacts-dont-prove' | relative_url }})), keeping reachable, accessed and taken as separate findings, naming the exfiltration gap (a disk image alone can't timestamp an outbound transfer), not calling it contained while another entry path or credential is still open, and leaving notification and attacker contact to the client and counsel. It takes longer to write, but a lawyer can actually work with "the data was reachable; there's no record it was accessed because the query log was disabled". They can't do much with "the attacker had access to the data".
 
 ---
 

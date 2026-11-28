@@ -1,14 +1,20 @@
-# My "SQ4R-ish" Study Loop for Real Depth (Not Just Exam Memory)
+---
+title: "My \"SQ4R-ish\" Study Loop for Real Depth (Not Just Exam Memory)"
+date: 2025-12-26
+source: REF
+kind: study
+summary: "The study loop I use to actually retain DFIR material."
+---
 
-Most people study in a way that creates familiarity, not ability. You reread, rewatch, highlight, and it all feels “known”… but then you’re asked to explain it, apply it, investigate an issue, or make a decision under pressure and it falls apart.
+Most people study in a way that makes material feel familiar without making them able to use it. You reread, rewatch, highlight, and it all feels “known”… but then you’re asked to explain it, apply it, investigate an issue, or make a decision under pressure and it falls apart.
 
 This is my loosely adapted SQ4R-style method for building actual understanding: the kind that shows up in analysis, problem-solving, and real work (not just passing exams).
 
 The key idea is simple:
 
-The outcome isn’t the notes. The outcome is what your brain does while making them.
+What matters is what your brain does while making the notes.
 
-## Why memorization alone doesn’t take you far
+## Why memorisation alone doesn’t take you far
 Memorization can be useful for:
 - terminology
 - commands / flags
@@ -62,7 +68,7 @@ Now I re-read my raw notes and rewrite them as a short explanation using:
 - Why it matters: where it shows up in real work + why you’d care
 - Common mistake: the misconception / trap / failure mode
 
-This is the part that actually trains you.
+This is where the learning really happens for me.
 
 You’re practicing:
 - choosing what matters (signal vs noise)
@@ -118,7 +124,7 @@ I answer the same questions again:
 - then another ~2 days later (if required due to the depth of topic or it’s simply not sticking)
 
 If I’m still getting them wrong:
-- I rewrite the questions so I can’t memorize the phrasing
+- I rewrite the questions so I can’t memorise the phrasing
 - I create a new scenario
 - I force a decision (choose X vs Y and justify)
 
@@ -134,7 +140,7 @@ Sometimes the lab already provides the retrieval and context, so the question st
 
 ---
 
-## The part people ruin: rushing and why it makes this useless
+## Rushing it
 If you rush this process, you strip out the exact friction that creates learning.
 
 Rushing usually looks like:
@@ -146,14 +152,14 @@ Rushing usually looks like:
 
 It feels productive because you produce a lot of text. But you’re not training selection, explanation, and retrieval which are the things you actually need to learn effectively and efficiently.
 
-If you only have time to do it properly for fewer topics, do that. One deep cycle beats five shallow ones.
+If you only have time to do it properly for fewer topics, do that. You'll get more out of a few topics done properly than a lot done quickly.
 
 ---
 
 ## Another trap: getting an LLM to write your notes/questions/condense for you
 If you outsource the writing to an LLM, you can end up with beautiful notes and weak understanding.
 
-Because the value isn’t the artifact, it’s the cognitive work you do while creating it:
+Because the value is in the work you do while creating it:
 - deciding what matters
 - building your own explanation
 - designing questions that expose real gaps
@@ -164,7 +170,7 @@ If the LLM does those steps, you’ve skipped the exercise.
 The only good way to use AI here 
 Use an LLM after you’ve done the work, like this:
 - After your Condense: “Here’s my Core Idea / Why it matters / Common mistake. What’s unclear, misleading, or missing?”
-- After your Questions: “Which of these questions can be gamed by memorizing? Rewrite them to force reasoning and scenarios.”
+- After your Questions: “Which of these questions can be gamed by memorising? Rewrite them to force reasoning and scenarios.”
 - After your Recall attempt: “Here are my wrong answers, what misconception does this suggest, and what one question would target it?”
 
 That keeps the learning in your brain while still getting high-quality feedback.
@@ -196,7 +202,7 @@ Fix:
 4) Recall + Review
 Day 1–2: (answer again + update miss log)
 
-Day 3–4: (answer again if applicable; rewrite questions if you’re memorizing)
+Day 3–4: (answer again if applicable; rewrite questions if you’re memorising)
 
 Missed:
 
@@ -207,8 +213,8 @@ Fix:
 ---
 
 ## Closing mindset
-The goal isn’t to collect information. It’s to build a mind that can explain, apply, and reason with information.
+The goal is being able to explain, apply and reason with what you've learned.
 
-If you rush, you lose the depth. If you outsource to an LLM, you lose the exercise.
+Rushing it, or handing the work to an LLM, skips the part that builds the depth.
 
-Do the reps. Put in the work. Be an effective learner. Become better in your field. That’s the whole point.
+Do the reps and keep at it. That's how the depth actually builds.

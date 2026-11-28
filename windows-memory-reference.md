@@ -1,12 +1,10 @@
 ---
-title: Windows Memory Artefact Reference
-layout: default
+title: "Windows Memory Artefact Reference"
+date: 2025-12-09
+source: REF
+kind: memory
+summary: "Quick reference for Windows memory artefacts."
 ---
-[<Home](https://svc-blue-bot.github.io/breadcrumbs/)
-
-
-# Windows Memory Artefact Reference
-
 
 # 1. Raw Physical Memory Dump (RAW)
 
@@ -142,7 +140,7 @@ Extracts PE version information. Used to detect mismatches, fake metadata or tim
 
 • Suspected malicious drivers  
 • Process specific failures  
-• Crashes correlated with attacker behavior
+• Crashes correlated with attacker behaviour
 
 ---
 

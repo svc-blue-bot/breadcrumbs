@@ -1,11 +1,10 @@
 ---
-layout: default
-title: Simulated Emotet-Style Loader Infection
+title: "Simulated Emotet-Style Loader Infection"
+date: 2025-12-01
+source: LAB
+kind: malware
+summary: "A simulated Emotet-style chain, from attachment to C2."
 ---
-[<Home](https://svc-blue-bot.github.io/breadcrumbs/)
-
-
-# Simulated Emotet-Style Loader Infection
 
 ---
 ## 1. Executive Summary (Non-technical)
@@ -17,7 +16,7 @@ The simulation begins with a realistic phishing email containing a ZIP file that
 - It attempts to communicate back to an external server
 - It records its own activity so those actions can be verified later
 
-All of this was carried out inside an isolated virtual machine. After the simulation, the system was analyzed using industry-standard digital forensics tools to identify evidence of user actions, file creations, script execution, attempts at network communication, and persistence mechanisms.
+All of this was carried out inside an isolated virtual machine. After the simulation, the system was analysed using industry-standard digital forensics tools to identify evidence of user actions, file creations, script execution, attempts at network communication, and persistence mechanisms.
     
 ---
 

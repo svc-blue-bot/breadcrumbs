@@ -1,11 +1,11 @@
 ---
-title: Investigation Tips Worth Keeping Close
-layout: default
+title: "Investigation Tips Worth Keeping Close"
+date: 2025-12-03
+source: REF
+kind: method
+summary: "Habits and checks worth keeping close during an investigation."
 ---
-[<Home](https://svc-blue-bot.github.io/breadcrumbs/)
 
-
-# Investigation Tips Worth Keeping Close
 Investigation Tips Worth Keeping Close is a list I originally wrote for myself, something I revisit and add to. While this isn't the full list, I've modified and am sharing it here because the same small habits that keep me grounded during messy investigations may help someone else stay on track too.
 
 ## General Tips
@@ -17,13 +17,13 @@ Tiny details like an unfamiliar DNS chunk can carry major implications if you ru
 Treat every trace as a clue with context, relationships, and limitations.
 
 **• Cycle through “how” and “why.”**  
-Interrogate every action, dependency, and decision in the chain until the behavior makes sense.
+Interrogate every action, dependency, and decision in the chain until the behaviour makes sense.
 
 **• Pivot to MITRE ATT&CK only when it adds clarity.**  
 Use it to reinforce understanding, not replace it.
 
 **• Let emotions be signals, not drivers.**  
-Frustration, excitement, or urgency can hint at bias. Note them, don’t follow them.
+Frustration, excitement, or urgency can hint at bias. Notice them, but don't let them drive.
 
 **• Correlate across platforms every time.**  
 Cross-signals from EDR, logs, network data, and system artifacts often reveal the real story.
@@ -62,12 +62,12 @@ Limit time spent chasing a single IOC unless it’s producing meaningful returns
 A live writeup solidifies learning and reduces backtracking later.
 
 **• grep is your friend.**  
-This is an incredibly powerful tool, text searching solves more problems than people admit.
+This is an incredibly powerful tool, text searching solves a lot of problems.
 
 **• Fully chase an IOC across all systems then move on.**  
 Exhaust the thread, close it out, proceed.
 
-**• Screenshot everything and keep your workspace organized.**
+**• Screenshot everything and keep your workspace organised.**
 
 **• If you get stuck, move forward.**  
 Later findings often unlock earlier confusion.
@@ -75,13 +75,13 @@ Later findings often unlock earlier confusion.
 **• Treat every timestamp as suspect until proven otherwise.**  
 Time drift, timezone inconsistencies, log rollover, and attacker-controlled artifacts can quietly distort your reasoning if you assume timestamps are inherently trustworthy.
 
-**• Validate that an artifact is _causal_, not merely _adjacent_.**  
+**• Validate that an artefact is causal rather than just nearby.**  
 Co-occurrence isn’t evidence. A process starting near malicious activity doesn’t imply involvement, check lineage, parentage, command line, and execution context.
 
 **• Always check for what _should_ be there but isn’t.**  
 Absence of expected logs, missing binaries, wiped browser histories, and abrupt gaps in process lineage often tell a clearer story than the artifacts that remain.
 
-**• Track attacker energy, not just attacker actions.**  
+**• Track attacker effort as well as attacker actions.**  
 Look for points where the adversary had to fight the system: privilege boundaries, failed recon, noisy scans, mistyped commands. These friction points reveal intent and capability.
 
 **• Reconstruct attacker perspective when possible.**  

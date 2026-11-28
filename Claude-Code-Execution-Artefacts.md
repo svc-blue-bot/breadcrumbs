@@ -1,7 +1,9 @@
-# Claude Code Execution Artefacts (Windows)
-
-*28 November 2026 · Windows · AI agents · Lab*
-
+---
+title: "Claude Code Execution Artefacts (Windows)"
+date: 2026-11-28
+source: LAB
+kind: ai-agents
+summary: "What Claude Code leaves on a Windows host, and how to read it."
 ---
 
 # 1. Summary
@@ -10,7 +12,7 @@ AI coding agents are now on a lot of developer and analyst endpoints. Claude Cod
 
 **If Claude Code ran on a host, what does it leave behind, and can you reconstruct what it did?**
 
-Short answer: a lot. Claude Code keeps a full, timestamped, per-session transcript on disk as JSONL. That transcript records every prompt, every tool call (including the exact shell command), and the output that came back. It also keeps versioned backups of files it edited. For an investigator that is closer to command history plus file versioning, with the reasoning in between, than to a normal application log. It still shows what was asked, not who was sitting at the keyboard when it was asked.
+Quite a lot. Claude Code keeps a full, timestamped, per-session transcript on disk as JSONL. That transcript records every prompt, every tool call (including the exact shell command), and the output that came back. It also keeps versioned backups of files it edited. For an investigator that is closer to command history plus file versioning, with the reasoning in between, than to a normal application log. It still shows what was asked, not who was sitting at the keyboard when it was asked.
 
 This post maps out where those artefacts live on Windows, what's in them, and where the gaps are.
 
@@ -36,7 +38,7 @@ This covers what I observed on one Windows host running Claude Code through the 
 - Cloud sessions (claude.ai/code), which run on Anthropic infrastructure, not the endpoint
 - Server-side logs held by Anthropic or an org's admin console
 
-Formats and field names are from these versions and will change. Treat this as a starting map, not a spec.
+Formats and field names are from these versions and will change. Treat this as a starting point.
 
 **Privacy note:** transcripts contain everything typed into and returned by the agent. In a real case, assume they contain sensitive data (credentials pasted into prompts, file contents, client data) and handle them accordingly.
 
@@ -213,7 +215,7 @@ Globally it also holds `installMethod`, `firstStartTime` (first use on this host
 - **Prefetch.** Untested. I couldn't read Prefetch without admin rights on this host.
 - **Cloud sessions leave much less.** Sessions run in the cloud happen off the endpoint. You'd see browser artefacts, not transcripts.
 - **Output may be elsewhere.** Very large tool outputs are saved under `<sessionId>\tool-results\` with a pointer in the transcript. Don't assume the transcript alone is a complete copy of everything the agent saw.
-- **It's a record of requests, not people.** A session shows what was asked and done. It doesn't show who typed it.
+- **It shows requests, not who made them.** A session records what was asked and done, but not who typed it.
 
 ---
 
@@ -243,7 +245,7 @@ Claude Code is unusually well-logged for an endpoint application. The session tr
 - **What came back**: command output and file contents the agent saw
 - **What changed**: versioned file backups tied to each edit
 
-*If an AI agent was used during an incident, whether by an insider, a compromised account, or an attacker who found it installed, its own transcript may be the single best record of what happened on that host.*
+If an AI agent was used during an incident, whether by an insider, a compromised account or an attacker who found it installed, its transcript is worth collecting early.
 
 The caveats are the usual ones: it's user-writable, it ages out, and the format will keep changing. Check the version field before you trust any parser, including the jq above.
 

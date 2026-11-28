@@ -1,5 +1,6 @@
 title: Breadcrumbs
-description: Digital forensics and incident response notes, lab write-ups and field observations.
+author_name: Josh Pereira
+description: DFIR notes from the field by Josh Pereira. Investigations, lab write-ups and notes on how incident response actually plays out.
 footer_note: Lab work on test systems only. Nothing here is advice for breaking the law.
 markdown: kramdown
 kramdown:

@@ -1,29 +1,21 @@
-# Who's Steering Your Analysis?
-
-One thing I keep circling back to when investigating an incident is how much of the work is really about managing yourself. Not just your process, not just the evidence, but your own bias, your own reactions, and how quietly those things can start steering the analysis if you’re not paying attention.
-
-I think investigations have to be approached with multiple hypotheses running at once. Not because that sounds "disciplined", but because you are almost never working with complete information. 
-
-Where this starts to go wrong is when a hypothesis begins to feel right. Have you ever sensed that things are finally clicking into place. That’s usually the moment where it can get dangerous, because once something starts feeling like a coherent story, it gets a lot harder to stay honest with it. We're human right, naturally you'll fill gaps with assumptions and smooth over inconsistencies. 
-
-That’s how investigations get pulled off course and how possibilities get dismissed too early. Not always because there wasn’t enough data, but because certainty showed up too early, and it felt good enough to trust.
-
-That gets worse when you accept that mistakes are not some edge case here. In any kind of analytical work, error is part of it. In incident response, or really any environment where information is incomplete and the situation is changing while you’re trying to understand it, those errors compound fast and early. If you’re not actively checking your own limitations, they don’t stay in the background. They, as well as your early unchallenged assumptions, and blindly trusted emotions, start steering the entire direction of the work.
-
+---
+title: "Who's Steering Your Analysis?"
+date: 2026-04-11
+source: WRITE
+kind: method
+summary: "Bias, emotion, and keeping more than one hypothesis alive."
 ---
 
-There’s another part of this that I don’t think people talk about enough, which is just your own emotional reaction to what you’re seeing.
+A lot of investigating an incident comes down to managing yourself. Your process and the evidence matter, but so do your bias and your reactions, and those can start steering the analysis without you noticing.
 
-When something clicks, you feel relief. When things stop lining up, you feel pressure to force resolution. When a narrative starts forming, you feel more confident. I don’t think those reactions are meaningless, but I also don’t think they’re trustworthy. They usually tell you more about what you want to be true than what is actually true.
+I think investigations have to be approached with multiple hypotheses running at once, because you're almost never working with complete information.
 
-So when a hypothesis feels especially satisfying, I don’t think that should automatically reassure you. Honestly, it should probably make you slow down. That kind of feeling can be a warning sign. It can mean you’re getting ready to act on something before you’ve really stress-tested it.
+Where this goes wrong is when a hypothesis begins to feel right. Have you ever sensed things finally clicking into place? That's usually when it gets dangerous, because once something feels like a coherent story it gets a lot harder to stay honest with it. We're human right, so naturally you fill gaps with assumptions and smooth over inconsistencies. Investigations get pulled off course that way, and possibilities get dismissed too early. Often the data was there, we just got sure of ourselves too early.
 
-The best responders, analysts, investigators, whatever word you want to use as this isn't isolated to cybersec, are not people who somehow eliminate that part of themselves. They just get better at noticing it, notice when they’re getting attached to an explanation, notice when something feels a little too clean. They keep other possibilities alive longer than feels comfortable. They let go (but never completely) of good-looking explanations when the evidence stops supporting them.
+It gets worse once you accept that mistakes aren't an edge case. Error is part of any analytical work, and in incident response, where information is incomplete and the situation changes while you're trying to understand it, those errors compound fast. If you're not actively checking your own limits, they don't stay in the background. Along with your early unchallenged assumptions and blindly trusted emotions, they end up steering the work.
 
-Bruce Lee described it simply: be like water. That mindset applies directly to investigations. You adapt constantly, reshaping your understanding as new evidence comes in, all while treating your emotions as signals, not facts.
+Then there's your emotional reaction to what you're seeing. When something clicks you feel relief, and when it stops lining up you feel pressure to force it. I don't think those reactions are meaningless, but I don't trust them either. They usually say more about what you want to be true than what is. So when a hypothesis feels especially satisfying, take it as a reason to slow down, because it can mean you're about to act on something you haven't stress-tested.
 
----
+The best responders, analysts, investigators, whatever word you want to use (it goes well beyond cyber), haven't switched that part of themselves off. They've just got better at noticing when they're getting attached to an explanation, or when something feels a little too clean. They keep other possibilities alive longer than is comfortable, and they'll let go (never completely) of a good-looking explanation once the evidence stops backing it. Bruce Lee's "be like water" fits: keep reshaping your understanding as evidence comes in, and treat your emotions as signals rather than facts.
 
-My Final Thoughts: LLMs and AI accelerating everything, analysis, mistakes, decisions, even the attacks themselves, it’s getting easier to be confidently wrong, faster. At the same time, compromises are happening at record speed, which means you have less time to correct mistakes. So this kind of thinking matters more than ever. 
-
-
+With LLMs speeding everything up, attacks included, it's getting easier to be confidently wrong, faster, and compromises are moving quicker too. That leaves less time to correct course, which is part of why I think [judging calls by decision quality rather than outcome]({{ '/Outcomes-Write-the-Report' | relative_url }}) matters so much.

@@ -1,5 +1,9 @@
-# Simulated PowerShell Beacon (Runtime Memory Analysis)
-
+---
+title: "Simulated PowerShell Beacon (Runtime Memory Analysis)"
+date: 2026-02-28
+source: LAB
+kind: memory
+summary: "Recovering a script-based beacon and its config from a memory image."
 ---
 
 # 1. Summary
@@ -15,7 +19,7 @@ This lab demonstrates how a PowerShell script executing in memory after being la
 
 No external communication occurs and all activity remains inside an isolated virtual machine.
 
-After execution, a full physical memory image is captured and analyzed using memory forensic tools to identify:
+After execution, a full physical memory image is captured and analysed using memory forensic tools to identify:
 - Process artefacts
 - Heap allocations
 - Network socket objects

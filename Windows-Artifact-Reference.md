@@ -1,11 +1,11 @@
 ---
-layout: default
-title: Windows Endpoint Artefact Reference
+title: "Windows Endpoint Artefact Reference"
+date: 2025-12-09
+source: REF
+kind: windows
+summary: "Quick reference for Windows endpoint artefacts."
 ---
-[<Home](https://svc-blue-bot.github.io/breadcrumbs/)
 
-
-# Windows Endpoint Artefact Reference
 Summary of what you get, what to be careful about, and when to use each artifact.
 
 ## Prefetch (.pf)
@@ -123,7 +123,7 @@ Summary of what you get, what to be careful about, and when to use each artifact
 **When to use**  
 - Attribute execution to a logged-in user  
 - Confirm GUI-based execution of apps or links  
-- Validate suspicious user behaviors
+- Validate suspicious user behaviours
 
 ---
 
@@ -144,7 +144,7 @@ Summary of what you get, what to be careful about, and when to use each artifact
 **When to use**  
 - Show that malware communicated over the network  
 - Link execution to a user based on resource records  
-- Provide behavioral context beyond simple presence
+- Provide behavioural context beyond simple presence
 
 ---
 
@@ -177,7 +177,7 @@ Summary of what you get, what to be careful about, and when to use each artifact
 
 **What to be careful about**  
 - Only for applications using the Windows jump list API  
-- AutomaticDestinations and CustomDestinations differ in behavior  
+- AutomaticDestinations and CustomDestinations differ in behaviour  
 - Can be cleared or reset
 
 **When to use**  

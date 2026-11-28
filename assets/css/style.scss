@@ -105,6 +105,32 @@ main { padding-top: 2.4rem; padding-bottom: 4rem; }
 .hexdump [data-b].hot { background: var(--mark); color: var(--ink); }
 .hero-lede { font-size: 1.22rem; line-height: 1.6; color: var(--ink-soft); max-width: 40rem; margin: 0 0 2.6rem; }
 
+/* Daily drill */
+.drill { border: 1px solid var(--rule); background: var(--surface); padding: 1rem 1.25rem 1rem; margin: 0 0 2rem; }
+.drill-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.drill-head .label { margin: 0; }
+.drill-meta { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.drill-q { font-family: var(--sans); font-size: 1.08rem; font-weight: 500; line-height: 1.45; margin: .7rem 0 .8rem; }
+.drill-opts { display: grid; gap: .45rem; }
+.drill-opts button {
+  text-align: left; font-family: var(--sans); font-size: .95rem; line-height: 1.4; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: .6rem .8rem; cursor: pointer;
+}
+.drill-opts button:hover:not(:disabled) { border-color: var(--muted); }
+.drill-opts button:disabled { cursor: default; }
+.drill-opts button.right { border-color: var(--src-ref); box-shadow: inset 3px 0 0 var(--src-ref); }
+.drill-opts button.wrong { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); color: var(--muted); }
+.drill-opts button .tick { font-family: var(--mono); font-size: .8rem; margin-right: .5rem; color: var(--muted); }
+.drill-opts button.right .tick { color: var(--src-ref); }
+.drill-opts button.wrong .tick { color: var(--accent); }
+.drill-why { border-top: 1px dashed var(--rule); margin-top: .9rem; padding-top: .8rem; }
+.drill-why p { font-size: 1rem; line-height: 1.6; margin: 0 0 .5rem; color: var(--ink-soft); }
+.drill-why a { font-family: var(--sans); font-size: .92rem; }
+.drill-why a::after { content: " →"; }
+.drill-foot { display: flex; justify-content: space-between; align-items: center; margin-top: .9rem; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+.drill-next { font-family: var(--mono); font-size: .74rem; background: none; border: 1px solid var(--rule); color: var(--muted); padding: .25rem .55rem; border-radius: 4px; cursor: pointer; }
+.drill-next:hover { color: var(--ink); border-color: var(--muted); }
+
 /* Examiner card */
 .examiner {
   border: 1px solid var(--rule);

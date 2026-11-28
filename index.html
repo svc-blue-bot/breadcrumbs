@@ -13,6 +13,25 @@ title: Breadcrumbs
 <p class="hero-lede">Investigations, lab write-ups and notes on how incident response actually plays out. Every post is a record on the timeline below: grep it, follow the links, and hover a link to preview where it goes.</p>
 </section>
 
+<section class="drill" id="drill" aria-labelledby="drill-title">
+  <div class="drill-head">
+    <h2 id="drill-title" class="label">daily drill</h2>
+    <span class="drill-meta" id="drill-meta"></span>
+  </div>
+  <p class="drill-q" id="drill-q">Loading today's question…</p>
+  <div class="drill-opts" id="drill-opts" role="group" aria-label="Answers"></div>
+  <div class="drill-why" id="drill-why" hidden>
+    <p id="drill-why-text"></p>
+    <a id="drill-link" href="#"></a>
+  </div>
+  <div class="drill-foot">
+    <span class="drill-streak" id="drill-streak"></span>
+    <button type="button" class="drill-next" id="drill-next">another one</button>
+  </div>
+  <noscript><p class="drill-q">The daily drill needs JavaScript.</p></noscript>
+  <script type="application/json" id="drill-data">{{ site.data.drills | jsonify }}</script>
+</section>
+
 <section class="examiner" id="examiner" aria-labelledby="examiner-title">
   <h2 id="examiner-title" class="label">examiner</h2>
   <dl class="kv">

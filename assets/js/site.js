@@ -114,6 +114,93 @@
     }
   });
 
+  // ---- daily drill
+  (function drill() {
+    var dataEl = document.getElementById("drill-data");
+    if (!dataEl) return;
+    var drills = [];
+    try { drills = JSON.parse(dataEl.textContent) || []; } catch (e) {}
+    if (!drills.length) return;
+
+    var qEl = document.getElementById("drill-q");
+    var optsEl = document.getElementById("drill-opts");
+    var whyEl = document.getElementById("drill-why");
+    var whyText = document.getElementById("drill-why-text");
+    var link = document.getElementById("drill-link");
+    var meta = document.getElementById("drill-meta");
+    var streakEl = document.getElementById("drill-streak");
+    var nextBtn = document.getElementById("drill-next");
+
+    function perthDay() {
+      var s;
+      try { s = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(new Date()); }
+      catch (e) { s = new Date().toISOString().slice(0, 10); }
+      return { key: s, n: Math.floor(Date.parse(s + "T00:00:00Z") / 86400000) };
+    }
+    var today = perthDay();
+    var todayIdx = ((today.n % drills.length) + drills.length) % drills.length;
+    var current = todayIdx;
+
+    function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+    function showStreak() {
+      var s = parseInt(store("bc-drill-streak") || "0", 10);
+      streakEl.textContent = s > 0 ? "streak: " + s + (s === 1 ? " day" : " days") : "";
+    }
+
+    function bumpStreak() {
+      var last = store("bc-drill-last");
+      if (last === today.key) return;
+      var s = parseInt(store("bc-drill-streak") || "0", 10);
+      var yesterday = new Date(Date.UTC(1970, 0, 1) + (today.n - 1) * 86400000).toISOString().slice(0, 10);
+      s = last === yesterday ? s + 1 : 1;
+      store("bc-drill-streak", String(s));
+      store("bc-drill-last", today.key);
+      showStreak();
+    }
+
+    function render(i) {
+      var d = drills[i];
+      qEl.textContent = d.q;
+      meta.textContent = "#" + String(i + 1).padStart(3, "0") + " · " + d.kind + (i === todayIdx ? " · today" : "");
+      optsEl.innerHTML = "";
+      whyEl.hidden = true;
+      (d.options || []).forEach(function (text, j) {
+        var b = document.createElement("button");
+        b.type = "button";
+        var tick = document.createElement("span"); tick.className = "tick"; tick.textContent = String.fromCharCode(97 + j) + ")";
+        b.appendChild(tick); b.appendChild(document.createTextNode(text));
+        b.addEventListener("click", function () { answer(i, j); });
+        optsEl.appendChild(b);
+      });
+    }
+
+    function answer(i, j) {
+      var d = drills[i];
+      var buttons = optsEl.querySelectorAll("button");
+      buttons.forEach(function (b, k) {
+        b.disabled = true;
+        if (k === d.answer) { b.classList.add("right"); b.querySelector(".tick").textContent = "✓"; }
+        else if (k === j) { b.classList.add("wrong"); b.querySelector(".tick").textContent = "✗"; }
+      });
+      whyText.textContent = (j === d.answer ? "Correct. " : "Not quite. ") + d.why;
+      var r = null;
+      index.forEach(function (rec) { if (norm(rec.url).split("/").pop() === String(d.post).toLowerCase()) r = rec; });
+      if (r) { link.href = r.url; link.textContent = "Read: " + r.title; link.hidden = false; }
+      else { link.hidden = true; }
+      whyEl.hidden = false;
+      if (i === todayIdx) bumpStreak();
+    }
+
+    nextBtn.addEventListener("click", function () {
+      current = (current + 1) % drills.length;
+      render(current);
+    });
+
+    showStreak();
+    render(current);
+  })();
+
   // ---- link previews for links between posts
   var peek = document.createElement("div");
   peek.className = "peek";

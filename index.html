@@ -12,11 +12,10 @@ title: Breadcrumbs
   </section>
   <figure class="print" aria-hidden="true">
     <pre class="randomart" data-label="breadcrumbs" data-src="post-list"></pre>
-    <figcaption class="sha"></figcaption>
   </figure>
 </div>
 
-<p class="note">Every post carries a fingerprint like the one above: the SHA-256 of its text, drawn the way <code>ssh-keygen</code> draws a host key. If a post changes, so does its picture. This one is the post list.</p>
+<p class="note">Every post carries a fingerprint like this one, drawn from its text the way <code>ssh-keygen</code> draws a host key. If a post changes, so does its picture. This one is drawn from the post list.</p>
 
 <h2>Posts</h2>
 {%- assign records = site.pages | where_exp: "p", "p.source" | sort: "date" | reverse -%}

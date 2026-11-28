@@ -17,7 +17,7 @@ Visual language comes from tools a DFIR practitioner actually uses (ssh-keygen o
 No cards or boxed sections, no coloured one-side borders, no gradients, no shadows, no pill badges, no emoji, no hero tagline, no stats row, no icon set, no "Read more" buttons, no rounded-everything. Lists are lists. Links are underlined text.
 
 ## 5. Exact tokens, few of them
-Two typefaces (the system serif for reading, a system monospace for anything machine-generated), one text colour, one muted colour, one link colour, one rule colour. Dark mode swaps the same tokens. Don't add a value without removing one.
+Two typefaces: Literata for reading, JetBrains Mono for anything machine-like (dates, code, the randomart, the site name). Colours are Dracula's official palettes, Alucard in light mode and classic Dracula in dark: background, text, muted (comment), rule (selection), link (purple) and one accent (pink) for the randomart and site name. Don't add a value without removing one.
 
 ## 6. Links are the navigation
 Posts link to each other in the text. Each post lists what it links to and what links to it. The home page is a dated list. No menus, filters or search unless the list stops fitting on a screen.

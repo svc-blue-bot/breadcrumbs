@@ -36,14 +36,8 @@
       for (x = 0; x < W; x++) line += CHARS.charAt(field[y * W + x]);
       rows.push(line + "|");
     }
-    rows.push(frame("SHA256"));
+    rows.push("+" + "-".repeat(W) + "+");
     return rows.join("\n");
-  }
-
-  function b64(bytes) {
-    var s = "";
-    bytes.forEach(function (c) { s += String.fromCharCode(c); });
-    return btoa(s).replace(/=+$/, "");
   }
 
   if (!window.crypto || !crypto.subtle || !window.TextEncoder) return;
@@ -54,8 +48,6 @@
     crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
       var bytes = new Uint8Array(buf);
       pre.textContent = draw(walk(bytes), pre.getAttribute("data-label") || "post");
-      var cap = pre.parentNode.querySelector(".sha");
-      if (cap) cap.textContent = "SHA256:" + b64(bytes);
     });
   });
 })();

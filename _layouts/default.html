@@ -6,6 +6,9 @@
   {%- assign is_home = false -%}{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign is_home = true -%}{%- endif -%}
   <title>{% if is_home %}{{ site.title }} · {{ site.author_name }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
@@ -21,7 +24,6 @@
       <p class="date">{{ page.date | date: "%-d %B %Y" }}</p>
       <figure class="print" aria-hidden="true">
         <pre class="randomart" data-label="{{ page.kind }}" data-src="post-body"></pre>
-        <figcaption class="sha"></figcaption>
       </figure>
       <div id="post-body">
         {{ content }}

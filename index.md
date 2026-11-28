@@ -3,54 +3,40 @@ layout: default
 title: Breadcrumbs
 ---
 
-Welcome to **breadcrumbs.** 
+<section class="intro">
+  <h1>Breadcrumbs</h1>
+  <p class="lede">Digital forensics and incident response: investigations, lab write-ups and notes on how the work actually plays out.</p>
+  <p>Some posts are hands-on labs: I break things, hunt for the evidence, and reconstruct what happened. Others are notes on investigation and incident response, and where common habits help or hurt.</p>
+</section>
 
-This is a collection of reproducible DFIR practice experiments, investigations, quickstart guides, cheatsheets, and writeups I’ve created.
+<h2 id="writing">Writing</h2>
+<ul class="post-list">
+  <li><time datetime="2026-10-18">18 Oct 2026</time><a href="{{ '/web-app-compromise-reachable-accessed-taken' | relative_url }}">Web App Compromise: Reachable, Accessed, Taken</a></li>
+  <li><time datetime="2026-08-16">16 Aug 2026</time><a href="{{ '/what-your-artefacts-dont-prove' | relative_url }}">What Your Artefacts Don't Prove</a></li>
+  <li><time datetime="2026-06-14">14 Jun 2026</time><a href="{{ '/bec-what-the-logs-can-answer' | relative_url }}">BEC: What the Logs Can Actually Answer</a></li>
+  <li><time datetime="2026-04-11">11 Apr 2026</time><a href="{{ '/wsya' | relative_url }}">Who's Steering Your Analysis?</a></li>
+  <li><time datetime="2026-01-17">17 Jan 2026</time><a href="{{ '/preperation-of-thought' | relative_url }}">Preparation of Thought</a></li>
+  <li><time datetime="2025-12-27">27 Dec 2025</time><a href="{{ '/the-soc-ioc-trap' | relative_url }}">The SOC IOC Trap in Big Incidents (Like Ransomware)</a></li>
+  <li><time datetime="2025-12-26">26 Dec 2025</time><a href="{{ '/corporate-script-kiddies' | relative_url }}">Corporate Script Kiddies</a></li>
+  <li><time datetime="2025-12-09">9 Dec 2025</time><a href="{{ '/Outcomes-Write-the-Report' | relative_url }}">Outcomes Write the Report. Decisions Shape the Craft.</a></li>
+</ul>
 
-Some posts are hands-on labs: I break things, hunt for the evidence, and reconstruct what happened. Others are more general notes on investigation and incident response, how the work actually plays out, and where common habits help or hurt.
+<h2 id="labs">Labs and investigations</h2>
+<ul class="post-list">
+  <li><time datetime="2026-11-28">28 Nov 2026</time><a href="{{ '/Claude-Code-Execution-Artefacts' | relative_url }}">Claude Code Execution Artefacts (Windows)</a></li>
+  <li><time datetime="2026-03-11">11 Mar 2026</time><a href="{{ '/Eros' | relative_url }}">Blue Team Labs Online: Eros</a></li>
+  <li><time datetime="2026-02-28">28 Feb 2026</time><a href="{{ '/Simulated-PowerShell-Beacon' | relative_url }}">Simulated PowerShell Beacon (Runtime Memory Analysis)</a></li>
+  <li><time datetime="2025-12-17">17 Dec 2025</time><a href="{{ '/SmokeLoader' | relative_url }}">SmokeLoader-Style Loader Analysis</a></li>
+  <li><time datetime="2025-12-09">9 Dec 2025</time><a href="{{ '/hunting-c2-in-memory' | relative_url }}">Hunting C2 Activity in Memory</a></li>
+  <li><time datetime="2025-12-01">1 Dec 2025</time><a href="{{ '/emotet-loader-c2' | relative_url }}">Simulated Emotet: Loader to C2</a></li>
+</ul>
 
----
-
-## Start here: 
-
-### Labs/Projects/Reports
-
--> ??/??/???? Claude Code Execution Artefacts (Coming Soon - In Progress)
-
--> 28/02/2026 [In-Memory PowerShell Beacon](https://svc-blue-bot.github.io/breadcrumbs/Simulated-PowerShell-Beacon)
-
--> 17/12/2025 [SmokeLoader Style Loader Analysis](https://svc-blue-bot.github.io/breadcrumbs/SmokeLoader)
-
--> 01/12/2025 [Simulated Emotet > Loader > C2](https://svc-blue-bot.github.io/breadcrumbs/emotet-loader-c2)
-
-### Tips/References/Cheat Sheets/Quickstart Guides
-
--> 26/12/2025 [My “SQ4R-ish” Study Loop for Real Depth (Not Just Exam Memory)](https://svc-blue-bot.github.io/breadcrumbs/study-loop-for-real-depth)
-
--> 16/12/2025 [Hunting Data Exfiltration in Microsoft Sentinel & Defender](https://svc-blue-bot.github.io/breadcrumbs/hunting-data-exfil-sentinel-defender)
-
--> 09/12/2025 [Windows Memory Reference](https://svc-blue-bot.github.io/breadcrumbs/windows-memory-reference)
-
--> 09/12/2025 [Windows Endpoint Artifact Reference](https://svc-blue-bot.github.io/breadcrumbs/Windows-Artifact-Reference)
-
--> 03/12/2025 [Investigation Tips Worth Keeping Close](https://svc-blue-bot.github.io/breadcrumbs/investigative-tips)
-
--> 02/12/2025 [DFIR Lab: Quickstart Sheet](https://svc-blue-bot.github.io/breadcrumbs/DFIRLab-quickstart-sheet)
-
-### Cybersecurity Articles
-
--> 11/04/2026 [Who's steering your analysis?](https://svc-blue-bot.github.io/breadcrumbs/wsya)
-
--> 17/01/2026 [Preperation Of Thought](https://svc-blue-bot.github.io/breadcrumbs/preperation-of-thought)
-
--> 27/12/2025 [The SOC IOC Trap in Big Incidents (Like Ransomware)](https://svc-blue-bot.github.io/breadcrumbs/the-soc-ioc-trap)
-
--> 26/12/2025 [Corporate Script Kiddies](https://svc-blue-bot.github.io/breadcrumbs/corporate-script-kiddies)
-
--> 09/12/2025 [Outcomes Write the Report. Decisions Shape the Craft.](https://svc-blue-bot.github.io/breadcrumbs/Outcomes-Write-the-Report)
-
--> 09/12/2025 [Hunting C2 Activity In Memory](https://svc-blue-bot.github.io/breadcrumbs/hunting-c2-in-memory)
-
----
-
-This is all lab work on test systems only; nothing here is advice for breaking the law.
+<h2 id="reference">Reference and quickstart guides</h2>
+<ul class="post-list">
+  <li><time datetime="2025-12-26">26 Dec 2025</time><a href="{{ '/study-loop-for-real-depth' | relative_url }}">My "SQ4R-ish" Study Loop for Real Depth</a></li>
+  <li><time datetime="2025-12-16">16 Dec 2025</time><a href="{{ '/hunting-data-exfil-sentinel-defender' | relative_url }}">Hunting Data Exfiltration in Microsoft Sentinel and Defender</a></li>
+  <li><time datetime="2025-12-09">9 Dec 2025</time><a href="{{ '/windows-memory-reference' | relative_url }}">Windows Memory Reference</a></li>
+  <li><time datetime="2025-12-09">9 Dec 2025</time><a href="{{ '/Windows-Artifact-Reference' | relative_url }}">Windows Endpoint Artefact Reference</a></li>
+  <li><time datetime="2025-12-03">3 Dec 2025</time><a href="{{ '/investigative-tips' | relative_url }}">Investigation Tips Worth Keeping Close</a></li>
+  <li><time datetime="2025-12-02">2 Dec 2025</time><a href="{{ '/DFIRLab-quickstart-sheet' | relative_url }}">DFIR Lab: Quickstart Sheet</a></li>
+</ul>

@@ -1,4 +1,19 @@
----
-remote_theme: pages-themes/hacker@v0.2.0
+title: Breadcrumbs
+description: Digital forensics and incident response notes, lab write-ups and field observations.
+footer_note: Lab work on test systems only. Nothing here is advice for breaking the law.
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+highlighter: rouge
 plugins:
-- jekyll-remote-theme 
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

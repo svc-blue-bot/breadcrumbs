@@ -6,16 +6,16 @@ kind: method
 summary: "Bias, emotion, and keeping more than one hypothesis alive."
 ---
 
-A lot of investigating an incident comes down to managing yourself. Your process and the evidence matter, but so do your bias and your reactions, and those can start steering the analysis without you noticing.
+A lot of investigating an incident is managing yourself. Your bias and your reactions can steer the analysis without you noticing.
 
-I think investigations have to be approached with multiple hypotheses running at once, because you're almost never working with complete information.
+I try to keep more than one hypothesis open at a time, because I almost never have complete information.
 
-Where this goes wrong is when a hypothesis begins to feel right. Have you ever sensed things finally clicking into place? That's usually when it gets dangerous, because once something feels like a coherent story it gets a lot harder to stay honest with it. We're human right, so naturally you fill gaps with assumptions and smooth over inconsistencies. Investigations get pulled off course that way, and possibilities get dismissed too early. Often the data was there, we just got sure of ourselves too early.
+Things go wrong when one hypothesis starts to feel right. Here's an example of how it happens. You find a credential dumping tool in ShimCache on a server, and the story writes itself: the attacker landed here, dumped LSASS, and moved on. You start reading every later logon as proof. But ShimCache only shows the file was present. There's no Prefetch on the server, because it's turned off, and nothing in the 4688s because process auditing was never enabled. The tool may never have run. Once the story hangs together, you stop asking.
 
-It gets worse once you accept that mistakes aren't an edge case. Error is part of any analytical work, and in incident response, where information is incomplete and the situation changes while you're trying to understand it, those errors compound fast. If you're not actively checking your own limits, they don't stay in the background. Along with your early unchallenged assumptions and blindly trusted emotions, they end up steering the work.
+Mistakes are normal in this work. Information is incomplete and the situation keeps changing while you look at it, so early errors grow quickly. If you don't check your own assumptions, they end up deciding where the investigation goes.
 
-Then there's your emotional reaction to what you're seeing. When something clicks you feel relief, and when it stops lining up you feel pressure to force it. I don't think those reactions are meaningless, but I don't trust them either. They usually say more about what you want to be true than what is. So when a hypothesis feels especially satisfying, take it as a reason to slow down, because it can mean you're about to act on something you haven't stress-tested.
+Emotions play a part too. I feel relief when something clicks, and pressure when things stop lining up. When a hypothesis feels especially satisfying, I treat that as a reason to slow down and test it harder.
 
-The best responders, analysts, investigators, whatever word you want to use (it goes well beyond cyber), haven't switched that part of themselves off. They've just got better at noticing when they're getting attached to an explanation, or when something feels a little too clean. They keep other possibilities alive longer than is comfortable, and they'll let go (never completely) of a good-looking explanation once the evidence stops backing it. Bruce Lee's "be like water" fits: keep reshaping your understanding as evidence comes in, and treat your emotions as signals rather than facts.
+What helps me is writing down what would prove a hypothesis wrong, before I go looking for evidence that it's right. When the evidence stops supporting an explanation, I don't delete it. I park it in the case notes in case it comes back. Bruce Lee's "be like water" is close to how I think about it: keep changing your view as new evidence comes in, and check a feeling against the evidence before acting on it.
 
-With LLMs speeding everything up, attacks included, it's getting easier to be confidently wrong, faster, and compromises are moving quicker too. That leaves less time to correct course, which is part of why I think [judging calls by decision quality rather than outcome]({{ '/Outcomes-Write-the-Report' | relative_url }}) matters so much.
+This connects to [judging calls by the decision, not the outcome]({{ '/Outcomes-Write-the-Report' | relative_url }}), and to [what your artefacts don't prove]({{ '/what-your-artefacts-dont-prove' | relative_url }}).

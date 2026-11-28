@@ -16,7 +16,7 @@ The simulation begins with a realistic phishing email containing a ZIP file that
 - It attempts to communicate back to an external server
 - It records its own activity so those actions can be verified later
 
-All of this was carried out inside an isolated virtual machine. After the simulation, the system was analysed using industry-standard digital forensics tools to identify evidence of user actions, file creations, script execution, attempts at network communication, and persistence mechanisms.
+All of this was carried out inside an isolated virtual machine. After the simulation, the system was analysed with common digital forensics tools to identify evidence of user actions, file creations, script execution, attempts at network communication, and persistence mechanisms.
     
 ---
 
@@ -85,7 +85,7 @@ This lab simulates a **post-macro Emotet-style loader campaign**:
 
 **04:15:51** – The victim interacts with the email and opens the attachment in the Mail application.
 
-**04:17:03** – The victim views the attachment’s contents and prepares to save it.
+**04:17:03** – The victim views the attachment's contents and prepares to save it.
 
 **04:22:22** – The victim saves `Invoice_2025.zip` to the Downloads folder.  
 Windows marks the file as originating from the Internet.
@@ -99,7 +99,7 @@ This launches PowerShell in the background.
 
 **04:23:12** –  
 - The PowerShell loader executes.  
-- A “WinUpdate” directory is created beneath the user profile.  
+- A "WinUpdate" directory is created beneath the user profile.  
 - A Stage-2 script (`stage2.ps1`) is dropped.  
 - The Stage-2 script executes immediately.  
 - A Scheduled Task is installed to ensure Stage-2 runs periodically.  
@@ -169,7 +169,7 @@ All USN Journal entries confirm these operations occurred between **04:23:00–0
 ### 5.2 Shellbags (Explorer Folder Navigation)
 #### 5.2.1 User browses Mail attachment path
 - Evidence: Shellbag paths like Desktop\My Computer\C:\Users\TestVM\AppData\Local\Packages\microsoft.windowscommunicationsapps_...\LocalState\Files\S0\0\Attachments\Invoice_2025[4688].zip.
-- Interpretation: The user navigated into the Mail app’s internal attachments folder, consistent with viewing the attachment from Mail.
+- Interpretation: The user navigated into the Mail app's internal attachments folder, consistent with viewing the attachment from Mail.
 
 #### 5.2.2 User views ZIP & extraction target
 - Evidence:
@@ -337,7 +337,7 @@ All activity remained inside the VM.
 - Execution of PowerShell with:
     - Hidden window   
     - ExecutionPolicy bypass
-- Naming conventions (“WinUpdate”, “WindowsUpdateMonitor”) chosen to blend with legitimate OS components.
+- Naming conventions ("WinUpdate", "WindowsUpdateMonitor") chosen to blend with legitimate OS components.
     
 ### 7.7 Collection / Discovery (Minimal)
 - No discovery commands used in this simulation, but Stage-2 scaffolding allows for expanding future behavioural stages such as enumeration or persistence validation.
@@ -442,6 +442,6 @@ powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -File $stage2
 
 ## 10. Conclusion
 
-This controlled simulation demonstrates how a relatively simple PowerShell-based loader chain can leave a **rich, multi-surface forensic footprint** across Filesystem, Registry, Application, and User artefacts.
+This controlled simulation demonstrates how a relatively simple PowerShell-based loader chain leaves evidence across the filesystem, the registry, applications and user artefacts.
   
 ---

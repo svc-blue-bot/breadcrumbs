@@ -11,9 +11,11 @@ plugins:
   - jekyll-optional-front-matter
   - jekyll-titles-from-headings
   - jekyll-default-layout
+  - jekyll-redirect-from
 exclude:
   - README.md
   - DESIGN.md
+  - STYLE.md
 defaults:
   - scope:
       path: ""

@@ -4,6 +4,9 @@ date: 2026-01-17
 source: WRITE
 kind: method
 summary: "What practical exams teach that the syllabus doesn't."
+redirect_from:
+  - /preperation-of-thought
+  - /preperation-of-thought.html
 ---
 
 People call practical certs like OSCP, BTL2 and HTB CPTS "practical knowledge builders", and they are. You learn tools and techniques and how to use them. The more useful part is what they don't teach directly, which is how to think when nothing is clear. How long do you chase an IOC before you're wasting time? When do you drop an idea that seems promising but isn't going anywhere, or doesn't change anything? You have to work those out to pass.

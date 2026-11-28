@@ -189,7 +189,7 @@ Confirms script execution and spawned process behaviour.
 The command-line arguments confirm that:
 - PowerShell was launched using the -Command parameter.
 - Execution policy was conditionally bypassed at the process scope.
-- The script beacon.ps1 located on the user’s desktop was executed directly.
+- The script beacon.ps1 located on the user's desktop was executed directly.
 - This artefact provides strong evidence of script execution and execution context.
 
 *Command-line artefacts are often more reliable indicators of execution intent than memory structure alone. Even in the absence of network artefacts or persistence, command-line reconstruction can clearly demonstrate how a script was invoked.*
@@ -224,7 +224,7 @@ Confirms child process was launched by PowerShell, that was launched by explorer
 - No active or recently closed sockets attributable to powershell.exe were identified at time of capture.
 
 **Interpretation:**
-The PowerShell script attempts a connection every 5 seconds. When no listener is present on port 4444, Windows immediately rejects the connection attempt. The TcpClient object is then closed almost instantly. As a result the TCP socket exists only for a very short duration, meaning the connection object may be destroyed before memory acquisition occurs, or if the memory capture happened during the script’s sleep interval, no active socket object would be present in memory.
+The PowerShell script attempts a connection every 5 seconds. When no listener is present on port 4444, Windows immediately rejects the connection attempt. The TcpClient object is then closed almost instantly. As a result the TCP socket exists only for a very short duration, meaning the connection object may be destroyed before memory acquisition occurs, or if the memory capture happened during the script's sleep interval, no active socket object would be present in memory.
 
 ---
 
@@ -282,6 +282,6 @@ Several expected findings provided important forensic learning points:
 - Unmanaged allocations were not inherently distinguishable.
 - Private PAGE_READWRITE regions were consistent with normal heap behaviour. Without direct content validation, structural VAD analysis alone does not indicate malicious activity.
 
-*Context and behavioural correlation are essential.*
+*Structure alone doesn't show malice. You need context from other artefacts.*
 
-The findings illustrate how memory evidence must be interpreted carefully, with attention to timing, execution context, and implementation details.
+Memory evidence needs careful reading, especially around timing.

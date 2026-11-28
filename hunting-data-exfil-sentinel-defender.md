@@ -6,11 +6,11 @@ kind: cloud
 summary: "Hunts for data leaving the environment in Sentinel and Defender."
 ---
 
-Microsoft gives you the raw ingredients for a defensible exfiltration story across multiple surfaces, but they live across different tables and in a real incident you win by pivoting cleanly between them. The tables below are all part of the Microsoft Defender XDR advanced hunting schema and/or common Microsoft Sentinel Log Analytics tables.
+Microsoft logs most of what you need to show exfiltration, but it's spread across different tables, so in an incident you spend a lot of time pivoting between them. The tables below are all part of the Microsoft Defender XDR advanced hunting schema and/or common Microsoft Sentinel Log Analytics tables.
 
 ---
 
-# A quick note on “Sentinel vs Defender” KQL
+# A quick note on "Sentinel vs Defender" KQL
 
 - **Defender XDR Advanced Hunting** tables typically use `Timestamp`.
     
@@ -27,7 +27,7 @@ Below are primarily your hands-on-keyboard (HOK) + data staging sources.
 
 ## DeviceProcessEvents: exfil tooling & staging commands
 
-Hunt for common “get data out” tooling (rclone, scp/sftp, cloud CLIs) and staging tools (7zip, WinRAR, GPG, OpenSSL).
+Hunt for common "get data out" tooling (rclone, scp/sftp, cloud CLIs) and staging tools (7zip, WinRAR, GPG, OpenSSL).
 
 ```
 let timeframe = 7d;
@@ -60,7 +60,7 @@ DeviceFileEvents
 | order by Files desc
 ```
 
-What you’re looking for is a new burst of archives in `Downloads`, `Temp`, user profile roots, or masqueraded paths.
+What you're looking for is a new burst of archives in `Downloads`, `Temp`, user profile roots, or masqueraded paths.
 
 ---
 
@@ -191,7 +191,7 @@ DataSecurityEvents
 | order by TotalBytes desc
 ```
 
-This is the kind of query that is both measurable (bytes, files, device serials) and attributable (account + device), which is the perfect recipe for an incident report.
+This is the kind of query that is both measurable (bytes, files, device serials) and attributable (account + device), which is what an incident report needs.
 
 ---
 
@@ -334,7 +334,7 @@ Sentinel is where you prove or disprove exfil with bytes-out and service audit l
 
 ## CommonSecurityLog: firewall / proxy bytes out
 
-This query tries to be resilient by using `column_ifexists()` so it doesn’t break when a vendor maps fields differently.
+This query tries to be resilient by using `column_ifexists()` so it doesn't break when a vendor maps fields differently.
 
 ```
 let timeframe = 24h;
@@ -411,7 +411,7 @@ OfficeActivity
 
 ---
 
-## SecurityEvent: process creation evidence when MDE isn’t your only source
+## SecurityEvent: process creation evidence when MDE isn't your only source
 
 SecurityEvent holds Windows security events collected into Sentinel.
 
@@ -438,6 +438,6 @@ A clean exfil chain look may look like:
 
 - Device staged `7z` archives > process executed `rclone copy` > network connections to a new cloud endpoint > CloudAppEvents shows bulk download/share > DataSecurityEvents flags DLP match and object size.
     
-This is also why exfil isn’t always as simple as one table / logset, it emerges when you correlate signals across them.
+This is also why exfil isn't always as simple as one table / logset, it emerges when you correlate signals across them.
 
 ---

@@ -8,13 +8,9 @@ summary: "What Claude Code leaves on a Windows host, and how to read it."
 
 # 1. Summary
 
-AI coding agents are now on a lot of developer and analyst endpoints. Claude Code is one of them. It reads files, edits files, runs shell commands and browses the web on the user's behalf. From a DFIR point of view, that raises a simple question:
+AI coding agents are now on a lot of developer and analyst endpoints. Claude Code is one of them. It reads files, edits files, runs shell commands and browses the web on the user's behalf. So if Claude Code ran on a host, what does it leave behind, and can you rebuild what it did?
 
-**If Claude Code ran on a host, what does it leave behind, and can you reconstruct what it did?**
-
-Quite a lot. Claude Code keeps a full, timestamped, per-session transcript on disk as JSONL. That transcript records every prompt, every tool call (including the exact shell command), and the output that came back. It also keeps versioned backups of files it edited. For an investigator that is closer to command history plus file versioning, with the reasoning in between, than to a normal application log. It still shows what was asked, not who was sitting at the keyboard when it was asked.
-
-This post maps out where those artefacts live on Windows, what's in them, and where the gaps are.
+Quite a lot. Claude Code keeps a full, timestamped, per-session transcript on disk as JSONL. That transcript records every prompt, every tool call (including the exact shell command), and the output that came back. It also keeps versioned backups of files it edited. For an investigator that is closer to command history plus file versioning, with the reasoning in between, than to a normal application log. 
 
 ---
 
@@ -32,7 +28,7 @@ This post maps out where those artefacts live on Windows, what's in them, and wh
 
 ## 2.2 Analytic Scope
 
-This covers what I observed on one Windows host running Claude Code through the desktop app. It does **not** cover:
+This covers what I observed on one Windows host running Claude Code through the desktop app. It doesn't cover:
 - Claude Code run directly from a terminal (`claude` CLI on its own). Every transcript on this host had `entrypoint: claude-desktop`
 - macOS or Linux
 - Cloud sessions (claude.ai/code), which run on Anthropic infrastructure, not the endpoint
@@ -78,14 +74,14 @@ From one ~2,900-line session:
 
 | Type | What it holds |
 |---|---|
-| `user` | Prompts from the user **and** tool results returned to the model |
+| `user` | Prompts from the user, and tool results returned to the model |
 | `assistant` | Model responses, including `tool_use` blocks |
 | `system` | Hook output, compaction events, stop reasons |
 | `attachment` | Context injected into the conversation |
 | `file-history-snapshot` | Pointer from a message to the file backups taken at that point |
 | `custom-title` / `agent-name` / `last-prompt` | Session title and latest prompt (handy for triage) |
 | `mode` | Permission mode changes |
-| `cost-state` | Token cost, total duration, **lines added / removed** |
+| `cost-state` | Token cost, total duration, lines added and removed |
 | `queue-operation` | Messages the user sent while the agent was mid-task |
 
 ## 4.2 Fields worth pivoting on
@@ -125,7 +121,7 @@ The matching `user` record carries the result, linked by `sourceToolUseID`, with
 "toolUseResult": { "stdout": "...", "stderr": "...", "interrupted": false, "isImage": false }
 ```
 
-So you get the **exact command, a description of intent, and the full output**, all timestamped. For file tools (`Read`, `Write`, `Edit`) the input includes the target `file_path`, and for edits, the old and new strings. Web and browser tools record URLs and queries the same way.
+So you get the exact command, the agent's description of why it ran it, and the full output, all timestamped. For file tools (`Read`, `Write`, `Edit`) the input includes the target `file_path`, and for edits, the old and new strings. Web and browser tools record URLs and queries the same way.
 
 **Interpretation:**
 This is better than most shell history. PowerShell's PSReadLine history gives you the command. This gives you the command, why it was run, what came back, and what the agent did next.
@@ -182,7 +178,7 @@ claude.exe (desktop app, %LOCALAPPDATA%\AnthropicClaude\app-<ver>\)
 ```
 
 **Interpretation:**
-- The agent's shells run as **children of a `claude.exe` whose path is under `%APPDATA%\Claude\claude-code\<version>\`**, launched with `--output-format stream-json`. That is the distinguishing parent.
+- The agent's shells run as children of a `claude.exe` whose path is under `%APPDATA%\Claude\claude-code\<version>\`, launched with `--output-format stream-json`. That is the distinguishing parent.
 - PowerShell is launched with `-ExecutionPolicy Bypass -NoProfile -NonInteractive`. In EDR telemetry that command line looks a lot like what attackers use. Expect detections, and expect to need the parent process to tell them apart.
 - The command line references a `CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT` environment variable, which is another marker for attribution.
 
@@ -203,7 +199,7 @@ Globally it also holds `installMethod`, `firstStartTime` (first use on this host
 
 `%USERPROFILE%\.claude\backups\` holds timestamped copies of this file (the suffix is epoch milliseconds), so you can see how permissions and trusted folders changed over time.
 
-`settings.json` can define **hooks**: commands Claude Code runs automatically on events such as before or after a tool call. That is a legitimate feature, but it is also a persistence and execution point worth checking in any compromise involving a developer workstation, along with `plugins\`.
+`settings.json` can define hooks: commands Claude Code runs automatically on events such as before or after a tool call. That is a legitimate feature, but it is also a persistence and execution point worth checking in any compromise involving a developer workstation, along with `plugins\`.
 
 ---
 
@@ -215,7 +211,7 @@ Globally it also holds `installMethod`, `firstStartTime` (first use on this host
 - **Prefetch.** Untested. I couldn't read Prefetch without admin rights on this host.
 - **Cloud sessions leave much less.** Sessions run in the cloud happen off the endpoint. You'd see browser artefacts, not transcripts.
 - **Output may be elsewhere.** Very large tool outputs are saved under `<sessionId>\tool-results\` with a pointer in the transcript. Don't assume the transcript alone is a complete copy of everything the agent saw.
-- **It shows requests, not who made them.** A session records what was asked and done, but not who typed it.
+- **Who typed it.** A session doesn't record who typed the prompt.
 
 ---
 
@@ -236,18 +232,9 @@ The `.claude` folder includes `.credentials.json`, which holds live auth tokens.
 
 ---
 
-# 10. Conclusion & Analytical Observations
+# 10. Notes
 
-Claude Code is unusually well-logged for an endpoint application. The session transcripts give you:
-
-- **What was asked**: the prompts, verbatim (though not who typed them)
-- **What was done**: every command, file read, file write and web request, timestamped
-- **What came back**: command output and file contents the agent saw
-- **What changed**: versioned file backups tied to each edit
-
-If an AI agent was used during an incident, whether by an insider, a compromised account or an attacker who found it installed, its transcript is worth collecting early.
-
-The caveats are the usual ones: it's user-writable, it ages out, and the format will keep changing. Check the version field before you trust any parser, including the jq above.
+If an AI agent was used during an incident, collect its transcripts early. The format changes between versions, so check the `version` field before trusting any parser, including the jq above.
 
 ---
 

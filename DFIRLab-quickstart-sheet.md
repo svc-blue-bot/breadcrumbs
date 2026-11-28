@@ -6,7 +6,7 @@ kind: lab
 summary: "A launchpad for getting straight into hands-on DFIR labs."
 ---
 
-This is a DFIR lab quickstart reference sheet. It's a practical launchpad rather than a complete guide if you want to jump straight into hands-on labs without getting bogged down in theory.
+This is a DFIR lab quickstart reference sheet. It's a starting point for getting into hands-on labs quickly. It isn't a complete guide.
 
 Use it to orient yourself quickly, then build your own version as you go, adding commands, artefacts and patterns you've actually used.
 
@@ -285,7 +285,7 @@ ICMP Timestamp requests:
 
 `icmp.type==13`
 
-“Mini pings”:
+"Mini pings":
 
 `icmp`
 
@@ -355,7 +355,7 @@ Each type of scan has a characteristic pattern.
 `# SYN-only tcp.flags.syn==1 && tcp.flags.ack==0  # FIN-only tcp.flags.fin==1 && tcp.flags.syn==0 && tcp.flags.ack==0  # Null tcp.flags==0x000  # Xmas tcp.flags.fin==1 && tcp.flags.psh==1 && tcp.flags.urg==1  # UDP with ICMP port unreachable replies icmp.type==3 && icmp.code==3`
 
 If RSTs are from the **target**, most ports are closed.  
-If RSTs are from the **scanner**, you’re likely seeing a SYN (half-open) scan.
+If RSTs are from the **scanner**, you're likely seeing a SYN (half-open) scan.
 
 ### Example reverse shell snippet (Python)
 
@@ -735,10 +735,10 @@ Run:
 |0xCDCDCDCD|0xCDCDCDCD|3452816845|32-bit version of above.|
 |0xDD|0xDD|221|MSVC debug heap: freed memory bytes.|
 |0xDDDDDDDD|0xDDDDDDDD|3722304989|32-bit freed pattern.|
-|0xFD|0xFD|253|MSVC debug heap guard (“no-man’s-land”) bytes.|
+|0xFD|0xFD|253|MSVC debug heap guard ("no-man's-land") bytes.|
 |0xFDFDFDFD|0xFDFDFDFD|4261281277|32-bit guard pattern.|
 |0xFEEE_FEEE|0xFEEEFEEE|4277075694|Windows NT heap freed block sentinel.|
-|0xBAAD_F00D|0xBAADF00D|3131961357|“Bad food” sentinel for bad/uninitialized blocks.|
+|0xBAAD_F00D|0xBAADF00D|3131961357|"Bad food" sentinel for bad/uninitialized blocks.|
 |0xDEAD_BEEF|0xDEADBEEF|3735928559|Classic sentinel (freed/poisoned memory).|
 |0xDEAD_C0DE|0xDEADC0DE|3735929054|Sentinel used in tests/malware markers.|
 |0xCAFE_BABE|0xCAFEBABE|3405691582|Java class magic; also used in various payloads/packers.|

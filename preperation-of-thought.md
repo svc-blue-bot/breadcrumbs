@@ -1,4 +1,4 @@
-# Preparation Of Thought
+# Preparation of Thought
 
 People talk about exams like OSCP, BTL2, HTB CPTS, and other intermediate and beyond practical certs as “practical knowledge builders”. And yeah, they are. You learn tools, techniques, how things work, how to apply them. But that’s not really what changes you.
 

@@ -5,7 +5,7 @@ layout: default
 [<Home](https://svc-blue-bot.github.io/breadcrumbs/)
 
 
-# Windows Memory Artifact Reference
+# Windows Memory Artefact Reference
 
 
 # 1. Raw Physical Memory Dump (RAW)

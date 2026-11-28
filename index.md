@@ -24,18 +24,17 @@ title: Breadcrumbs
 <h2 id="labs">Labs and investigations</h2>
 <ul class="post-list">
   <li><time datetime="2026-11-28">28 Nov 2026</time><a href="{{ '/Claude-Code-Execution-Artefacts' | relative_url }}">Claude Code Execution Artefacts (Windows)</a></li>
-  <li><time datetime="2026-03-11">11 Mar 2026</time><a href="{{ '/Eros' | relative_url }}">Blue Team Labs Online: Eros</a></li>
   <li><time datetime="2026-02-28">28 Feb 2026</time><a href="{{ '/Simulated-PowerShell-Beacon' | relative_url }}">Simulated PowerShell Beacon (Runtime Memory Analysis)</a></li>
   <li><time datetime="2025-12-17">17 Dec 2025</time><a href="{{ '/SmokeLoader' | relative_url }}">SmokeLoader-Style Loader Analysis</a></li>
   <li><time datetime="2025-12-09">9 Dec 2025</time><a href="{{ '/hunting-c2-in-memory' | relative_url }}">Hunting C2 Activity in Memory</a></li>
-  <li><time datetime="2025-12-01">1 Dec 2025</time><a href="{{ '/emotet-loader-c2' | relative_url }}">Simulated Emotet: Loader to C2</a></li>
+  <li><time datetime="2025-12-01">1 Dec 2025</time><a href="{{ '/emotet-loader-c2' | relative_url }}">Simulated Emotet-Style Loader Infection</a></li>
 </ul>
 
 <h2 id="reference">Reference and quickstart guides</h2>
 <ul class="post-list">
-  <li><time datetime="2025-12-26">26 Dec 2025</time><a href="{{ '/study-loop-for-real-depth' | relative_url }}">My "SQ4R-ish" Study Loop for Real Depth</a></li>
+  <li><time datetime="2025-12-26">26 Dec 2025</time><a href="{{ '/study-loop-for-real-depth' | relative_url }}">My "SQ4R-ish" Study Loop for Real Depth (Not Just Exam Memory)</a></li>
   <li><time datetime="2025-12-16">16 Dec 2025</time><a href="{{ '/hunting-data-exfil-sentinel-defender' | relative_url }}">Hunting Data Exfiltration in Microsoft Sentinel and Defender</a></li>
-  <li><time datetime="2025-12-09">9 Dec 2025</time><a href="{{ '/windows-memory-reference' | relative_url }}">Windows Memory Reference</a></li>
+  <li><time datetime="2025-12-09">9 Dec 2025</time><a href="{{ '/windows-memory-reference' | relative_url }}">Windows Memory Artefact Reference</a></li>
   <li><time datetime="2025-12-09">9 Dec 2025</time><a href="{{ '/Windows-Artifact-Reference' | relative_url }}">Windows Endpoint Artefact Reference</a></li>
   <li><time datetime="2025-12-03">3 Dec 2025</time><a href="{{ '/investigative-tips' | relative_url }}">Investigation Tips Worth Keeping Close</a></li>
   <li><time datetime="2025-12-02">2 Dec 2025</time><a href="{{ '/DFIRLab-quickstart-sheet' | relative_url }}">DFIR Lab: Quickstart Sheet</a></li>

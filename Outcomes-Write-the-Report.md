@@ -1,4 +1,4 @@
-# Outcomes write the report. Decisions shape the craft.
+# Outcomes Write the Report. Decisions Shape the Craft.
 
 Some nights the incident isn’t in the SIEM, it’s in my head.
 

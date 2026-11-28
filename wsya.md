@@ -1,4 +1,4 @@
-# Who's steering your analysis ?
+# Who's Steering Your Analysis?
 
 One thing I keep circling back to when investigating an incident is how much of the work is really about managing yourself. Not just your process, not just the evidence, but your own bias, your own reactions, and how quietly those things can start steering the analysis if you’re not paying attention.
 

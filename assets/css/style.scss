@@ -85,3 +85,12 @@ th, td { border-bottom: 1px solid var(--rule); padding: .4rem .6rem; text-align:
   .posts time { flex: none; font-size: .75rem; }
   .posts .kind { margin-left: 0; }
 }
+
+.certs { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1.4rem 1rem; }
+.certs li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; }
+.certs a { display: contents; color: inherit; text-decoration: none; }
+.certs img, .certs .tile { width: 72px; height: 72px; object-fit: contain; }
+.certs .tile { display: grid; place-items: center; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-family: var(--mono); font-size: .85rem; font-weight: 600; }
+.cert-name { font-size: .85rem; line-height: 1.35; }
+.certs a:hover .cert-name { color: var(--link); }
+.cert-meta { color: var(--muted); font-family: var(--mono); font-size: .7rem; }

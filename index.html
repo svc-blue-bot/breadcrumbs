@@ -6,14 +6,26 @@ title: Breadcrumbs
 <div class="intro">
   <section class="bio">
     <p>I'm Josh Pereira. I work in digital forensics and incident response at NSB Cyber in Perth. This is where I write up labs, investigations and notes on how the work plays out.</p>
-    <p class="muted">GCFA · 13Cubed Investigating Linux Endpoints, Windows Memory and Windows Endpoints · BTL1 · BTL2 · SC-200 · CompTIA CySA+, Security+ and Network+</p>
-    <p class="muted">SANS FOR508 Lethal Forensicator · Super Star (Employee of the Year), Triskele Labs, 2025</p>
+    <p class="muted">Super Star (Employee of the Year), Triskele Labs, 2025</p>
     <p class="muted"><a href="https://www.linkedin.com/in/josh-p-712799294/">LinkedIn</a></p>
   </section>
   <figure class="print" aria-hidden="true">
     <pre class="randomart" data-label="breadcrumbs" data-src="post-list"></pre>
   </figure>
 </div>
+
+<h2>Certifications</h2>
+<ul class="certs">
+{%- for c in site.data.certs %}
+  <li>
+    {%- if c.url %}<a href="{{ c.url }}">{% endif -%}
+    {%- if c.img %}<img src="{{ '/assets/badges/' | append: c.img | relative_url }}" alt="" width="72" height="72" loading="lazy">{% else %}<span class="tile" aria-hidden="true">{{ c.tile }}</span>{% endif -%}
+    <span class="cert-name">{{ c.name }}</span>
+    {%- if c.url %}</a>{% endif %}
+    <span class="cert-meta">{{ c.issuer }}{% if c.year %} · {{ c.year }}{% endif %}</span>
+  </li>
+{%- endfor %}
+</ul>
 
 <div id="post-list">
 {%- assign records = site.pages | where_exp: "p", "p.source" | sort: "date" | reverse -%}

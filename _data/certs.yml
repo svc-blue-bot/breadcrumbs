@@ -13,15 +13,18 @@
 - name: Investigating Linux Devices (Gold)
   issuer: 13Cubed
   year: 2026
-  tile: ILD
+  img: 13cubed.png
+  url: https://training.13cubed.com/certifications
 - name: Investigating Windows Memory (Gold)
   issuer: 13Cubed
   year: 2025
-  tile: IWM
+  img: 13cubed.png
+  url: https://training.13cubed.com/certifications
 - name: Investigating Windows Endpoints (Gold)
   issuer: 13Cubed
   year: 2025
-  tile: IWE
+  img: 13cubed.png
+  url: https://training.13cubed.com/certifications
 - name: Blue Team Level 2 (Gold)
   issuer: Security Blue Team
   year: 2025

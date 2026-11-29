@@ -1,34 +1,25 @@
 ---
 ---
 
-/* Dracula's official light theme (Alucard), with classic Dracula for dark mode. */
+/* Dark purple theme, matching the link preview image. */
 :root {
-  --bg: #fffbeb;
-  --text: #1f1f1f;
-  --muted: #6c664b;
-  --rule: #cfcfde;
-  --link: #644ac9;
-  --accent: #a3144d;
-  --code-bg: #f5efd6;
+  color-scheme: dark;
+  --bg: #1d1830;
+  --text: #f1eefa;
+  --muted: #a196c8;
+  --rule: #3b3163;
+  --link: #ff79c6;
+  --accent: #bd93f9;
+  --code-bg: #151122;
   --serif: "Literata", Georgia, serif;
   --mono: "JetBrains Mono", Consolas, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #282a36;
-    --text: #f8f8f2;
-    --muted: #6272a4;
-    --rule: #44475a;
-    --link: #bd93f9;
-    --accent: #ff79c6;
-    --code-bg: #21222c;
-  }
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg);
+  border-top: 6px solid var(--accent);
   color: var(--text);
   font-family: var(--serif);
   font-size: 1.06rem;
@@ -37,7 +28,7 @@ body {
 .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
 
 a { color: var(--link); text-underline-offset: 2px; }
-::selection { background: var(--rule); }
+::selection { background: var(--rule); color: var(--text); }
 
 .site-head { padding-top: 2rem; padding-bottom: 1rem; }
 .site-head a { color: var(--accent); text-decoration: none; font-family: var(--mono); font-weight: 600; font-size: .95rem; }

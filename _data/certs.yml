@@ -9,7 +9,8 @@
   img: giac-advisory-board.png
 - name: FOR508 Lethal Forensicator
   issuer: SANS
-  tile: "508"
+  img: for508-coin.png
+  url: https://www.sans.org/cybersecurity-focus-areas/digital-forensics-incident-response/coins
 - name: Investigating Linux Devices (Gold)
   issuer: 13Cubed
   year: 2026

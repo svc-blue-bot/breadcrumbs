@@ -2,8 +2,8 @@
 {%- assign sec = site.data.sections | where: "key", r.source | first -%}
 {%- assign words = r.content | number_of_words -%}
 {%- assign mins = words | divided_by: 220 | at_least: 1 -%}
-<li class="entry{% if include.lead %} entry-lead{% endif %}">
-  <p class="entry-meta"><time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: "%-d %B %Y" }}</time>{% unless include.hide_section %} · {{ sec.name }}{% endunless %}{% if r.kind %} · {{ site.data.topics[r.kind] | default: r.kind }}{% endif %}</p>
+<li class="entry{% if include.lead %} entry-lead{% endif %}" style="--sec: {{ sec.color }}">
+  <p class="entry-meta"><time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: "%-d %B %Y" }}</time>{% unless include.hide_section %} · <span class="sec-name">{{ sec.name }}</span>{% endunless %}{% if r.kind %} · {{ site.data.topics[r.kind] | default: r.kind }}{% endif %}</p>
   <h3 class="entry-title"><a href="{{ r.url | remove: '.html' | relative_url }}">{{ r.title }}</a></h3>
   {%- if r.summary %}<p class="entry-summary">{{ r.summary }} <span class="entry-time">{{ mins }} min read</span></p>{% endif %}
 </li>

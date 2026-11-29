@@ -1,12 +1,15 @@
 - key: WRITE
+  color: "#a23b2a"
   name: Articles
   url: /articles
   blurb: Essays on how investigations work, what the evidence can and can't tell you, and where analysis goes wrong.
 - key: LAB
+  color: "#2f6a4f"
   name: Lab write-ups
   url: /labs
   blurb: Hands-on simulations of real attacks, rebuilt step by step from the evidence they leave behind.
 - key: REF
+  color: "#2d5a86"
   name: Reference
   url: /reference
   blurb: Cheat sheets and notes to keep open during an investigation.

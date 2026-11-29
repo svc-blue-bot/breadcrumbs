@@ -1,8 +1,8 @@
 {%- assign sec = site.data.sections | where: "key", include.key | first -%}
 {%- assign items = site.pages | where: "source", include.key | sort: "date" | reverse -%}
-<header class="page-head">
+<header class="page-head" style="--sec: {{ sec.color }}">
   <p class="crumbs"><a href="{{ '/' | relative_url }}">Home</a> / {{ sec.name }}</p>
-  <h1>{{ sec.name }}</h1>
+  <h1 class="sec-title">{{ sec.name }}</h1>
   <p class="standfirst">{{ sec.blurb }}</p>
 </header>
 <ul class="entries">

@@ -11,7 +11,7 @@ Pages are built from headings, text, dated lists and thin rules. No hero section
 No Inter, Geist or Roboto as the brand face. No violet, indigo or purple-to-blue accents, and no gradients. No cards with rounded corners and soft shadows, no pill badges, no glassmorphism, no glow. No uppercase "eyebrow" labels above headings. No primary + outline button pairs. No coloured one-side borders. No emoji or icon sets. No arrows tacked onto links. No rounded-everything.
 
 ## 3. Exact tokens, few of them
-One reading face: Source Serif 4. The system UI font only for small labels (menu, dates, captions). Colours: warm paper background, near-black text, one muted grey-brown, one rule colour, and a single ink-red accent for links. Dark mode follows the device and uses the same structure. Don't add a value without removing one.
+One typeface: Atkinson Hyperlegible Next, designed for readability. Colours: warm paper background, near-black text, a dark slate masthead and footer band, one muted grey-brown, one rule colour, a single ink-red accent for links, and one muted colour per section (red Articles, green Lab write-ups, blue Reference). Dark mode follows the device and uses the same structure. Don't add a value without removing one.
 
 ## 4. Navigation a non-technical reader expects
 A plain text menu (Articles, Lab write-ups, Reference, About), a "Home / Section" trail on every page, and related posts at the end of each post. Labels are plain English ("Cloud", not "ai-agents"). Every post shows its date and reading time.

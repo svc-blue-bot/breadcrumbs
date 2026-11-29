@@ -88,7 +88,9 @@ th, td { border-bottom: 1px solid var(--rule); padding: .4rem .6rem; text-align:
 .posts { list-style: none; padding: 0; }
 .posts li { display: flex; gap: 1rem; padding: .3rem 0; }
 .posts time { color: var(--muted); flex: 0 0 7rem; font-family: var(--mono); font-size: .8rem; padding-top: .2rem; }
+.posts .kind { color: var(--muted); font-family: var(--mono); font-size: .75rem; margin-left: auto; padding-top: .25rem; white-space: nowrap; }
 @media (max-width: 520px) {
   .posts li { flex-direction: column; gap: 0; padding: .45rem 0; }
   .posts time { flex: none; font-size: .75rem; }
+  .posts .kind { margin-left: 0; }
 }

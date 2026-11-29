@@ -5,42 +5,43 @@ title: Breadcrumbs
 
 {%- assign records = site.pages | where_exp: "p", "p.source" | sort: "date" | reverse -%}
 
-<section class="hero">
-  <p class="eyebrow">Digital forensics and incident response</p>
-  <h1>Notes from investigating cyber attacks</h1>
-  <p class="lead">I'm Josh Pereira, and I work in digital forensics and incident response at NSB Cyber in Perth. I like working out how an intrusion unfolded, what the evidence actually shows, and how checking it from more than one angle gets you to a conclusion you can defend. This is where I write up labs, investigations and notes on the work.</p>
-  <p class="actions">
-    <a class="button" href="{{ '/articles' | relative_url }}">Read the articles</a>
-    <a class="button button-quiet" href="{{ '/about' | relative_url }}">About me</a>
-  </p>
+<section class="intro">
+  <h1>Breadcrumbs</h1>
+  <p class="standfirst">I'm Josh Pereira, and I work in digital forensics and incident response at NSB Cyber in Perth. I like working out how an intrusion unfolded, what the evidence actually shows, and how checking it from more than one angle gets you to a conclusion you can defend. This is where I write up labs, investigations and notes on the work. <a href="{{ '/about' | relative_url }}">More about me</a>.</p>
 </section>
 
-<section class="cred-strip" aria-label="Certifications">
-  {% include badges.html compact=true %}
-  <p><a href="{{ '/about#certifications' | relative_url }}">See all certifications →</a></p>
-</section>
-
-<section aria-labelledby="latest-title">
-  <h2 id="latest-title">Latest</h2>
-  <ul class="cards">
-    {%- for r in records limit: 6 %}
+<section class="home-latest" aria-labelledby="latest-title">
+  <h2 id="latest-title" class="section-label">Latest</h2>
+  <ul class="entries">
+    {%- for r in records limit: 1 %}
+    {% include post-card.html post=r lead=true %}
+    {%- endfor %}
+    {%- for r in records offset: 1 limit: 4 %}
     {% include post-card.html post=r %}
     {%- endfor %}
   </ul>
 </section>
 
-<section aria-labelledby="browse-title">
-  <h2 id="browse-title">Browse</h2>
-  <ul class="sections">
-    {%- for s in site.data.sections %}
-    {%- assign n = records | where: "source", s.key | size %}
-    <li>
-      <a href="{{ s.url | relative_url }}">
-        <h3>{{ s.name }}</h3>
-        <p>{{ s.blurb }}</p>
-        <span class="count">{{ n }} posts →</span>
-      </a>
-    </li>
+{%- for s in site.data.sections %}
+{%- assign items = records | where: "source", s.key %}
+<section class="home-section" aria-labelledby="sec-{{ s.key }}">
+  <div class="home-section-head">
+    <h2 id="sec-{{ s.key }}" class="section-label">{{ s.name }}</h2>
+    <a href="{{ s.url | relative_url }}">All {{ items.size }}</a>
+  </div>
+  <p class="section-blurb">{{ s.blurb }}</p>
+  <ul class="titles">
+    {%- for r in items limit: 4 %}
+    <li><a href="{{ r.url | remove: '.html' | relative_url }}">{{ r.title }}</a></li>
     {%- endfor %}
   </ul>
+</section>
+{%- endfor %}
+
+<section class="home-creds" aria-labelledby="creds-title">
+  <div class="home-section-head">
+    <h2 id="creds-title" class="section-label">Certifications</h2>
+    <a href="{{ '/about#certifications' | relative_url }}">Details</a>
+  </div>
+  {% include badges.html compact=true %}
 </section>

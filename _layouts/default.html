@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
@@ -45,13 +45,13 @@
     {%- assign mins = words | divided_by: 220 | at_least: 1 -%}
     <article class="post">
       <header class="post-head">
-        <p class="crumbs"><a href="{{ '/' | relative_url }}">Home</a> <span aria-hidden="true">›</span> <a href="{{ sec.url | relative_url }}">{{ sec.name }}</a></p>
+        <p class="crumbs"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ sec.url | relative_url }}">{{ sec.name }}</a></p>
         <h1>{{ page.title }}</h1>
-        {%- if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+        {%- if page.summary %}<p class="standfirst">{{ page.summary }}</p>{% endif %}
         <p class="post-meta">
           <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>
           <span aria-hidden="true">·</span> {{ mins }} min read
-          {%- if page.kind %} <span aria-hidden="true">·</span> <span class="topic">{{ site.data.topics[page.kind] | default: page.kind }}</span>{% endif %}
+          {%- if page.kind %} <span aria-hidden="true">·</span> {{ site.data.topics[page.kind] | default: page.kind }}{% endif %}
         </p>
       </header>
       <div class="prose">
@@ -71,12 +71,12 @@
     {%- endif -%}
     <section class="related" aria-labelledby="related-title">
       <h2 id="related-title">Keep reading</h2>
-      <ul class="cards">
+      <ul class="entries">
         {%- for r in related limit: 3 %}
         {% include post-card.html post=r %}
         {%- endfor %}
       </ul>
-      <p><a class="back" href="{{ sec.url | relative_url }}">← All {{ sec.name | downcase }}</a></p>
+      <p class="back"><a href="{{ sec.url | relative_url }}">All {{ sec.name | downcase }}</a></p>
     </section>
   {%- else -%}
     {{ content }}

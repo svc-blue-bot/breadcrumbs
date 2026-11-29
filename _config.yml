@@ -1,4 +1,6 @@
 title: Breadcrumbs
+url: https://svc-blue-bot.github.io
+baseurl: /breadcrumbs
 author_name: Josh Pereira
 description: DFIR notes from the field by Josh Pereira. Investigations, lab write-ups and notes on how incident response actually plays out.
 footer_note: Lab work on test systems only. Nothing here is advice for breaking the law.

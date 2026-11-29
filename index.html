@@ -15,10 +15,17 @@ title: Breadcrumbs
   </figure>
 </div>
 
-<h2>Posts</h2>
+<div id="post-list">
 {%- assign records = site.pages | where_exp: "p", "p.source" | sort: "date" | reverse -%}
-<ul class="posts" id="post-list">
-{%- for r in records %}
-  <li><time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: "%-d %b %Y" }}</time><a href="{{ r.url | remove: '.html' | relative_url }}">{{ r.title }}</a></li>
+{%- assign groups = "WRITE:Essays|LAB:Lab write-ups|REF:Reference" | split: "|" -%}
+{%- for g in groups %}
+{%- assign parts = g | split: ":" -%}
+{%- assign items = records | where: "source", parts[0] %}
+<h2>{{ parts[1] }}</h2>
+<ul class="posts">
+{%- for r in items %}
+  <li><time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: "%-d %b %Y" }}</time><a href="{{ r.url | remove: '.html' | relative_url }}">{{ r.title }}</a><span class="kind">{{ r.kind }}</span></li>
 {%- endfor %}
 </ul>
+{%- endfor %}
+</div>

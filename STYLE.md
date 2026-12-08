@@ -2,6 +2,9 @@
 
 Model: Julia Evans' blog (jvns.ca). Write for one person: me two years ago, a SOC analyst moving into DFIR. Say the specific thing. Keep it short. If something is unknown, say it's unknown.
 
+## Length
+Keep posts short and snappy. The longer a post is, the fewer people read it. Aim for about 500 words, not counting sources. One example is enough, and link to the docs for the detail. Reference pages and lab write-ups can run longer.
+
 ## Do
 - Use plain verbs: is, has, ran, found, used. "Prefetch is off on servers", not "Prefetch serves as an indicator".
 - Use concrete nouns: the artefact, the event ID, the command, the number of days.

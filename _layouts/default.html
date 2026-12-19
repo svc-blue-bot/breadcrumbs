@@ -19,51 +19,82 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=2">
 </head>
 <body>
-  {%- assign path = page.url | remove: ".html" -%}
-  <header class="site-head">
-    <div class="wrap wide head-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">{{ site.author_name }}<span class="brand-sub">{{ site.title }}</span></a>
-      <nav class="nav" aria-label="Main">
-        {%- for s in site.data.sections %}
-        <a href="{{ s.url | relative_url }}"{% if path == s.url or page.source == s.key %} aria-current="page"{% endif %}>{{ s.name }}</a>
-        {%- endfor %}
-        <a href="{{ '/about' | relative_url }}"{% if path == "/about" %} aria-current="page"{% endif %}>About</a>
-      </nav>
-    </div>
-    {%- if is_home %}
-    <div class="wrap wide masthead">
-      {% include home-intro.html %}
-    </div>
-    {%- endif %}
+  {%- assign path = page.url | remove: ".html" %}
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v4"/></pattern></svg>
+  <div class="sheet">
+  <header class="bar">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="nav" aria-label="Main">
+      {%- for s in site.data.sections %}
+      <a href="{{ s.url | relative_url }}"{% if path == s.url or page.source == s.key %} aria-current="page"{% endif %}>{{ s.name }}</a>
+      {%- endfor %}
+      <a href="{{ '/about' | relative_url }}"{% if path == "/about" %} aria-current="page"{% endif %}>About</a>
+    </nav>
   </header>
-
-  <main class="wrap{% if is_home %} wide{% endif %}">
   {%- if page.source -%}
     {%- assign sec = site.data.sections | where: "key", page.source | first -%}
     {%- assign records = site.pages | where_exp: "p", "p.source" | sort: "date" | reverse -%}
     {%- assign slug = page.url | remove: ".html" -%}
     {%- assign words = content | number_of_words -%}
     {%- assign mins = words | divided_by: 220 | at_least: 1 -%}
-    <article class="post" style="--sec: {{ sec.color }}">
-      <header class="post-head">
+    {%- assign heads = content | split: "<h2" -%}
+  <main id="main" class="reader sec-{{ sec.key }}">
+    <aside class="side">
+      <div class="side-in">
         <p class="crumbs"><a href="{{ '/' | relative_url }}">Home</a> / <a class="sec-name" href="{{ sec.url | relative_url }}">{{ sec.name }}</a></p>
-        <h1>{{ page.title }}</h1>
-        {%- if page.summary %}<p class="standfirst">{{ page.summary }}</p>{% endif %}
-        <p class="post-meta">
-          <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>
-          <span aria-hidden="true">·</span> {{ mins }} min read
-          {%- if page.kind %} <span aria-hidden="true">·</span> {{ site.data.topics[page.kind] | default: page.kind }}{% endif %}
-        </p>
+        {%- if heads.size > 2 %}
+        <nav class="toc" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ol>
+              {%- for h in heads offset: 1 %}
+              {%- assign hid = h | split: 'id="' -%}
+              {%- assign hid = hid[1] | split: '"' | first -%}
+              {%- assign inner = h | split: "</h2>" | first -%}
+              {%- assign inner = "<h2" | append: inner | strip_html | strip -%}
+              {%- if hid and inner != "" %}
+              <li><a href="#{{ hid }}">{{ inner }}</a></li>
+              {%- endif -%}
+              {%- endfor %}
+            </ol>
+          </details>
+        </nav>
+        {%- else %}
+        {%- assign siblings = records | where: "source", page.source %}
+        <nav class="toc toc-more" aria-label="More {{ sec.name | downcase }}">
+          <details>
+            <summary>More {{ sec.name | downcase }}</summary>
+            <ol>
+              {%- for r in siblings limit: 8 %}
+              <li><a href="{{ r.url | remove: '.html' | relative_url }}"{% if r.url == page.url %} aria-current="page"{% endif %}>{{ r.title }}</a></li>
+              {%- endfor %}
+            </ol>
+          </details>
+        </nav>
+        {%- endif %}
+      </div>
+    </aside>
+    <article class="post">
+      <header class="post-head">
+        <div class="post-title">
+          <h1>{{ page.title }}</h1>
+          {%- if page.summary %}
+          <p class="standfirst">{{ page.summary }}</p>
+          {%- endif %}
+          <p class="post-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>, {{ mins }} min read{% if page.kind %}, filed under {{ site.data.topics[page.kind] | default: page.kind }}{% endif %}</p>
+        </div>
+        {% assign plate = slug | remove_first: "/" %}{% include plate.html slug=plate %}
       </header>
       <div class="prose">
         {{ content }}
       </div>
     </article>
-
+  </main>
     {%- assign related = "" | split: "" -%}
     {%- for r in records -%}
       {%- assign rs = r.url | remove: ".html" -%}
@@ -71,28 +102,30 @@
         {%- if content contains rs or r.content contains slug -%}{%- assign related = related | push: r -%}{%- endif -%}
       {%- endif -%}
     {%- endfor -%}
-    {%- if related.size == 0 -%}
-      {%- assign related = records | where: "source", page.source | where_exp: "p", "p.url != page.url" -%}
-    {%- endif -%}
-    <section class="related" aria-labelledby="related-title">
-      <h2 id="related-title">Keep reading</h2>
-      <ul class="entries">
-        {%- for r in related limit: 3 %}
-        {% include post-card.html post=r %}
-        {%- endfor %}
-      </ul>
-      <p class="back"><a href="{{ sec.url | relative_url }}">All {{ sec.name | downcase }}</a></p>
-    </section>
-  {%- else -%}
+    {%- if related.size < 4 -%}
+      {%- for r in records -%}
+        {%- if r.url != page.url and r.source == page.source and related.size < 4 -%}
+          {%- unless related contains r -%}{%- assign related = related | push: r -%}{%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif %}
+  <section aria-labelledby="related-title">
+    <h2 id="related-title" class="strip">Keep reading</h2>
+    <ul class="plates">
+      {%- for r in related limit: 4 %}
+      {% include post-card.html post=r %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- else %}
+  <main id="main">
     {{ content }}
-  {%- endif -%}
   </main>
-
-  <footer class="site-foot">
-    <div class="wrap wide foot-inner">
-      <p>© {{ site.time | date: "%Y" }} {{ site.author_name }}. {{ site.footer_note }}</p>
-      <p><a href="{{ '/about' | relative_url }}">About</a> · <a href="https://www.linkedin.com/in/josh-p-712799294/">LinkedIn</a></p>
-    </div>
+  {%- endif %}
+  <footer class="foot">
+    <p>© {{ site.time | date: "%Y" }} {{ site.author_name }}. {{ site.footer_note }}</p>
+    <p><a href="{{ '/about' | relative_url }}">About</a> <a href="https://www.linkedin.com/in/josh-p-712799294/">LinkedIn</a></p>
   </footer>
+  </div>
 </body>
 </html>

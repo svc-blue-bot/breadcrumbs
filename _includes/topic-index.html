@@ -1,0 +1,15 @@
+<div class="index">
+{%- for t in site.data.topics %}
+  {%- assign items = site.pages | where: "kind", t[0] | sort: "date" | reverse -%}
+  {%- if items.size > 0 %}
+  <section>
+    <h3>{{ t[1] }}</h3>
+    <ul>
+      {%- for r in items %}
+      <li class="sec-{{ r.source }}"><a href="{{ r.url | remove: '.html' | relative_url }}">{{ r.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif -%}
+{%- endfor %}
+</div>

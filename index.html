@@ -5,47 +5,38 @@ title: Breadcrumbs
 
 {%- assign records = site.pages | where_exp: "p", "p.source" | sort: "date" | reverse -%}
 
-<div class="home-grid">
-  <div class="home-main">
-    <section aria-labelledby="latest-title">
-      <h2 id="latest-title" class="section-label">Latest</h2>
-      <ul class="entries">
-        {%- for r in records limit: 1 %}
-        {% include post-card.html post=r lead=true %}
-        {%- endfor %}
-        {%- for r in records offset: 1 limit: 4 %}
-        {% include post-card.html post=r %}
-        {%- endfor %}
-      </ul>
-    </section>
-
-    <div class="home-sections">
-    {%- for s in site.data.sections %}
-    {%- assign items = records | where: "source", s.key %}
-    <section class="home-section" style="--sec: {{ s.color }}" aria-labelledby="sec-{{ s.key }}">
-      <h2 id="sec-{{ s.key }}" class="home-section-title"><a href="{{ s.url | relative_url }}">{{ s.name }}</a></h2>
-      <p class="section-blurb">{{ s.blurb }}</p>
-      <ul class="titles">
-        {%- for r in items limit: 3 %}
-        <li><a href="{{ r.url | remove: '.html' | relative_url }}">{{ r.title }}</a></li>
-        {%- endfor %}
-      </ul>
-      <p class="more"><a href="{{ s.url | relative_url }}">All {{ items.size }} {{ s.name | downcase }}</a></p>
-    </section>
-    {%- endfor %}
-    </div>
+<header class="masthead">
+  <div class="mast-text">
+    {% include home-intro.html %}
   </div>
+  {% include trail.html %}
+</header>
 
-  <aside class="home-aside" aria-label="About the author">
-    <section class="aside-block">
-      <h2 class="section-label">About</h2>
-      <p>Digital forensics and incident response at NSB Cyber, Perth. GIAC Advisory Board member.</p>
-      <p><a href="{{ '/about' | relative_url }}">More about me</a> · <a href="https://www.linkedin.com/in/josh-p-712799294/">LinkedIn</a></p>
-    </section>
-    <section class="aside-block">
-      <h2 class="section-label">Certifications</h2>
-      {% include badges.html compact=true %}
-      <p><a href="{{ '/about#certifications' | relative_url }}">Full list</a></p>
-    </section>
-  </aside>
+<h2 class="strip">Latest</h2>
+<ul class="plates">
+  {%- for r in records limit: 12 %}
+  {% include post-card.html post=r %}
+  {%- endfor %}
+</ul>
+
+<h2 class="strip" id="index">Everything, by topic</h2>
+<p class="key">
+  {%- for s in site.data.sections %}
+  {%- assign items = records | where: "source", s.key %}
+  <a class="sec-{{ s.key }}" href="{{ s.url | relative_url }}">{{ s.name }} ({{ items.size }})</a>
+  {%- endfor %}
+</p>
+{% include topic-index.html %}
+
+<div class="colophon">
+  <section>
+    <h2>About</h2>
+    <p>Digital forensics and incident response at NSB Cyber, Perth. GIAC Advisory Board member.</p>
+    <p><a href="{{ '/about' | relative_url }}">More about me</a></p>
+  </section>
+  <section>
+    <h2>Certifications</h2>
+    {% include badges.html compact=true %}
+    <p><a href="{{ '/about#certifications' | relative_url }}">Full list</a></p>
+  </section>
 </div>

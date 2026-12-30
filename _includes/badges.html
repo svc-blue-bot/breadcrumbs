@@ -2,10 +2,10 @@
 {%- for c in site.data.certs %}
   <li>
     {%- if c.url %}<a href="{{ c.url }}">{% endif -%}
-    {%- if c.img %}<img src="{{ '/assets/badges/' | append: c.img | relative_url }}" alt="{% if include.compact %}{{ c.name }}{% endif %}" title="{{ c.name }}" loading="lazy">{% else %}<span class="tile" aria-hidden="true">{{ c.tile }}</span>{% endif -%}
+    {%- if c.img %}<img src="{{ '/assets/badges/' | append: c.img | relative_url }}" alt="{% if include.compact %}{{ c.name }}{% if c.expired %} (expired {{ c.expired }}){% endif %}{% endif %}" title="{{ c.name }}{% if c.expired %} (expired {{ c.expired }}){% endif %}" loading="lazy">{% else %}<span class="tile" title="{{ c.name }}"{% if include.compact %} role="img" aria-label="{{ c.name }}"{% else %} aria-hidden="true"{% endif %}>{{ c.tile }}</span>{% endif -%}
     {%- unless include.compact %}<span class="cert-name">{{ c.name }}</span>{% endunless -%}
     {%- if c.url %}</a>{% endif %}
-    {%- unless include.compact %}<span class="cert-meta">{{ c.issuer }}{% if c.year %} · {{ c.year }}{% endif %}</span>{% endunless %}
+    {%- unless include.compact %}<span class="cert-meta">{{ c.issuer }}{% if c.year %} · {{ c.year }}{% endif %}{% if c.expired %}, expired {{ c.expired }}{% endif %}</span>{% endunless %}
   </li>
 {%- endfor %}
 </ul>

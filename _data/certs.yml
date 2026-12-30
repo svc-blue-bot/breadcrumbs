@@ -1,12 +1,20 @@
 # Badge images live in assets/badges. Leave img out to show a text tile instead.
+# Add "expired: YEAR" when a certification lapses.
 - name: GIAC Certified Forensic Analyst (GCFA)
   issuer: GIAC
   year: 2026
   img: gcfa.png
+  url: https://www.credly.com/badges/ad0a4571-97dc-499e-bbbf-e36bb4fc2968
 - name: GIAC Advisory Board
   issuer: GIAC
   year: 2026
   img: giac-advisory-board.png
+  url: https://www.credly.com/badges/de9ace8c-06cc-446f-acc6-ba97bc71c55f
+- name: Practical Malware Research Professional (PMRP)
+  issuer: TCM Security
+  year: 2026
+  tile: PMRP
+  url: https://certified.tcm-sec.com/9bfdf09e-40ca-4431-b0df-1cbd83fb0d3f
 - name: FOR508 Lethal Forensicator
   issuer: SANS
   img: for508-coin.png
@@ -42,14 +50,20 @@
   issuer: Microsoft
   year: 2025
   img: sc200.svg
+  expired: 2026
   url: https://learn.microsoft.com/en-us/users/joshuapereira-9028/credentials/624bf0c63c32113a
 - name: CySA+
   issuer: CompTIA
   year: 2025
   img: cysa.png
+  url: https://www.credly.com/badges/6756b183-6d54-4e7a-a849-d90d18c126f5
 - name: Security+
   issuer: CompTIA
+  year: 2024
   img: security-plus.png
+  url: https://www.credly.com/badges/42f33e80-1bbe-4db3-916f-1e9d6a3417cb
 - name: Network+
   issuer: CompTIA
+  year: 2024
   img: network-plus.png
+  url: https://www.credly.com/badges/86610fd3-9f2a-4119-a990-7b8459aafd4a
